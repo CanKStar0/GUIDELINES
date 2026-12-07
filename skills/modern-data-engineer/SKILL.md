@@ -36,7 +36,7 @@ The following database practices are **STRICTLY PROHIBITED**:
 ### 5. Direct Unpooled Serverless DB Connections are BANNED
 - ❌ **Prohibited:** Connecting directly to standard PostgreSQL port 5432 from stateless serverless environments (Next.js App Router, Edge/Lambda handlers).
 - 💣 **Failure Mode:** Each serverless invocation spawns new connection threads. A sudden surge of 100 concurrent visitors immediately triggers `FATAL: too many connections for role`.
-- ✅ **Mandatory:** Route all serverless connections through a managed transaction-mode connection pooler (PgBouncer, Neon Serverless Pooler, Supabase Pooler on port 6543).
+- ✅ **Mandatory:** Route all serverless connections through a managed transaction-mode connection pooler (PgBouncer, Neon Serverless Pooler, Supabase Pooler on port 6543) and disable prepared statements in `postgres-js` (`postgres(url, { prepare: false })`) to prevent `prepared statement does not exist` crashes.
 
 ### 6. Floating-Point Columns for Currency are BANNED
 - ❌ **Prohibited:** Storing monetary amounts in `REAL`, `FLOAT`, or `DOUBLE PRECISION` columns.
@@ -53,7 +53,7 @@ Database schemas must be designed strictly type-safe (End-to-End Type Safety):
 import { pgTable, pgEnum, uuid, text, timestamp, integer, index } from "drizzle-orm/pg-core";
 
 export const userRoleEnum = pgEnum("user_role", ["user", "admin", "lead"]);
-export const orderStatusEnum = pgEnum("order_status", ["pending", "paid", "failed"]);
+export const orderStatusEnum = pgEnum("order_status", ["pending_payment", "paid", "failed", "cancelled"]);
 
 export const users = pgTable("users", {
   id: uuid("id").defaultRandom().primaryKey(),
@@ -92,10 +92,12 @@ CREATE TABLE document_chunks (
 );
 
 -- Pre-filtered HNSW Index (supports vector_cosine_ops or halfvec_cosine_ops)
+CREATE INDEX idx_document_chunks_tenant_id ON document_chunks (tenant_id);
 CREATE INDEX idx_document_embedding_hnsw 
 ON document_chunks 
 USING hnsw (embedding vector_cosine_ops)
 WITH (m = 16, ef_construction = 64);
+-- When filtering by tenant_id in pgvector 0.8+, set `SET LOCAL hnsw.iterative_scan = relaxed_order;` so top-k queries do not return fewer than k rows.
 ```
 
 ### 3. Serverless Connection Pooling & ACID Transactions
@@ -104,10 +106,12 @@ Multi-table mutations and balance deductions must execute inside `db.transaction
 await db.transaction(async (tx) => {
   // 1. Pessimistic row locking for concurrency safety
   const [product] = await tx.select().from(products).where(eq(products.id, productId)).for("update");
-  if (product.stock < quantity) throw new Error("Insufficient stock available.");
+  if (!product || product.stock - product.reservedStock < quantity) {
+    throw new Error("Insufficient stock available.");
+  }
 
-  // 2. Decrement stock and insert order record atomically (initial status pending_payment)
-  await tx.update(products).set({ stock: product.stock - quantity }).where(eq(products.id, productId));
+  // 2. Atomically reserve stock and insert order record (consistent with ecommerce-payments-engine)
+  await tx.update(products).set({ reservedStock: product.reservedStock + quantity }).where(eq(products.id, productId));
   await tx.insert(orders).values({ userId, totalCents, status: "pending_payment" });
 });
 ```

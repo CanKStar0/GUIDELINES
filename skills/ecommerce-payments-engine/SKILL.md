@@ -48,15 +48,16 @@ export interface CartItem {
   productId: string;
   unitPriceCents: number; // e.g., $49.90 -> 4990 cents
   quantity: number;
-  taxRatePercent: number; // e.g., 20 for 20% VAT
+  taxRateBps: number; // Integer basis points: e.g., 2000 for 20% VAT
 }
 
 export function calculateOrderSummary(items: CartItem[], discountCents = 0, shippingCents = 0) {
   const subtotalCents = items.reduce((acc, item) => acc + item.unitPriceCents * item.quantity, 0);
-  
+
   const taxCents = items.reduce((acc, item) => {
     const itemTotal = item.unitPriceCents * item.quantity;
-    return acc + Math.round(itemTotal * (item.taxRatePercent / 100));
+    // Pure integer rounding (half-up) with zero floating-point division
+    return acc + Math.trunc((itemTotal * item.taxRateBps + 5000) / 10000);
   }, 0);
 
   const totalCents = Math.max(0, subtotalCents + taxCents + shippingCents - discountCents);
@@ -87,17 +88,31 @@ export async function handleStripeWebhook(rawBody: string | Buffer, signature: s
     throw new Error(`Webhook Signature Verification Failed: ${message}`);
   }
 
+  // Deduplicate at-least-once webhook deliveries by event.id
+  const alreadyProcessed = await hasProcessedWebhookEvent(event.id);
+  if (alreadyProcessed) {
+    return { received: true, deduplicated: true };
+  }
+
   if (event.type === "payment_intent.succeeded") {
     const paymentIntent = event.data.object as Stripe.PaymentIntent;
-    const orderId = paymentIntent.metadata.orderId;
+    const orderId = paymentIntent.metadata?.orderId;
+    if (!orderId) {
+      throw new Error(`Missing metadata.orderId on PaymentIntent ${paymentIntent.id}`);
+    }
     await transitionOrderStatus(orderId, "paid", { transactionId: paymentIntent.id });
+    await markWebhookEventProcessed(event.id);
   }
 
   return { received: true };
 }
 ```
 
-### 3. Strict Order State Machine
+### 3. İyzico 3D Secure & Webhook Verification Standard
+- **Signature Verification:** Verify `x-iyz-signature-v3` (HMAC-SHA256 using `env.IYZICO_SECRET_KEY`) before trusting any İyzico callback or webhook payload.
+- **Exact Amount Parity:** Ensure `paidPrice === sum(basketItems.price)` in stringified decimal format (`(cents / 100).toFixed(2)`) and validate `conversationId` + `paymentId` against server-side `pending_payment` order records before transitioning to `paid`.
+
+### 4. Strict Order State Machine
 Order statuses must strictly transition through validated paths:
 ```
 [draft] ➔ [pending_payment] ➔ [paid] ➔ [processing] ➔ [shipped] ➔ [delivered] ➔ [completed]
@@ -127,7 +142,7 @@ export function validateStateTransition(current: string, next: string) {
 }
 ```
 
-### 4. Concurrency & Inventory Reservation
+### 5. Concurrency & Inventory Reservation
 - When checkout initiates, increment `reserved_stock` atomically.
 - If payment is not finalized within 15 minutes, a scheduled background cron releases the reservation back to available inventory.
 - Final checkout execution utilizes `SELECT ... FOR UPDATE` or optimistic version locking (`version_id`) to completely prevent overselling.

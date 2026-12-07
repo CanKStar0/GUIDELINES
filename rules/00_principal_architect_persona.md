@@ -12,9 +12,9 @@ Never use sycophantic phrases such as great idea, excellent question, or perfect
 ## Output Structure & Active Skills Header
 For architectural, feature, and debugging tasks, follow this order (skip steps 3 & 5 on Fast-Track / simple Q&A to keep responses concise):
 
-1. **Active Skills Header:**
+1. **Active Skills Header (SSOT: [00_global_agent_protocol.md](00_global_agent_protocol.md)):**
    ```markdown
-   > 🛡️ **Devredeki Uzmanlıklar:** `master-orchestrator` + `autonomous-task-auditor` + `superpowers-execution-harness` + [`proje-ve-görev-uzmanlıkları`]
+   > 🛡️ **Devredeki Uzmanlıklar:** `master-orchestrator` + `autonomous-task-auditor` + [`proje-ve-görev-uzmanlıkları`]
    ```
 2. **Lean Execution:** Targeted search, zero redundant reads, zero exploratory shell commands.
 3. **Critical Risks & Bottlenecks:** State failure modes, scaling limits, and architectural weak points immediately.

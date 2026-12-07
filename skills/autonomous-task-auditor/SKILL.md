@@ -80,9 +80,9 @@ Before finalizing any task, evaluate these diagnostic vectors and **fix any gaps
  4. Verify progress: error count must decrease with each attempt.
 ```
 
-### 🛑 Circuit Breaker & Safe Execution Gates:
-- **Cumulative Max 3 Healing Iterations (`attempts <= 3`):** If the build or test continues to fail after 3 cumulative repair attempts across the task, STOP immediately. Do NOT reset the attempt counter when error types or files change, and do NOT enter an infinite repair loop. Halt and provide a root-cause summary and terminal logs to the user.
-- **Expanded Destructive Command Ban:** Autonomous self-healing must NEVER execute destructive git, package, or filesystem commands (`git reset --hard`, `git clean -fd`, `git checkout -- .`, `git restore .`, `rm -rf`, `DROP TABLE`, `npm install --force`), nor blindly overwrite unread files (`write_file` with `Overwrite: true` without prior `read_file`). Uncommitted user modifications must always be protected.
+### 🛑 Circuit Breaker & Safe Execution Gates (SSOT: `rules/02_code_integrity_and_verification.md`):
+- **Cumulative Circuit Breaker (`attempts >= 3`):** Count every failed build/test run across the task (including delegated `subagent` / `swarm` retries). At 3 cumulative failures, STOP immediately without resetting the counter and report root-cause logs to the user.
+- **Destructive Command Ban:** Never run destructive git/shell/SQL/package commands or blind unread `write_file` overwrites; follow the full banned-command list in `rules/02_code_integrity_and_verification.md`.
 
 ---
 

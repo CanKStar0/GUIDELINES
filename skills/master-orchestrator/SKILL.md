@@ -22,6 +22,8 @@ description: "Ultra-lean Skill Router. Lists every skill by name and one-line pu
 | `ecommerce-payments-engine` | Enforces integer-cent math, atomic stock reservation, Stripe/İyzico signed webhooks, and order state machines. |
 | `fullstack-security-auditor` | Enforces OWASP Top 10, Auth.js v5/Better-Auth/Argon2id, XSS/CSRF/IDOR defense, headers, and secret hygiene. |
 | `seo-growth-architect` | Implements Next.js metadata, JSON-LD Schema, Core Web Vitals, AEO/GEO structure, and typed GA4 DataLayer. |
+| `saas-growth-marketing` | Manages `.agents/product-marketing.md`, conversion copywriting, CRO, pSEO, free tools, and directory rules. |
+| `freelance-b2b-outbound` | Runs 4-branch prospecting, high-deliverability cold email outbound, and evidence-based sales enablement. |
 | `image-generation-studio` | Generates text-free 8K commercial product and hero image prompts with studio lighting and floor shadows. |
 | `simple-issue-description` | Converts rough bug reports, PRs, or feature notes into short, behavior-focused plain-language issues. |
 | `humanizer` | Strips 26 structural/lexical AI writing tells while preserving facts, voice, and code blocks. |

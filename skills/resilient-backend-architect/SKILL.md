@@ -26,7 +26,7 @@ The following patterns are **STRICTLY PROHIBITED** across all backend and API co
 ### 3. Blind Catch-All Error Swallowing is BANNED
 - ❌ **Prohibited:** Writing empty or unclassified try/catch blocks (e.g., `catch (e) { return res.json({ error: "Something went wrong" }) }`).
 - 💣 **Failure Mode:** Hides database outages, syntax bugs, and network partition failures. Debugging becomes impossible in production.
-- ✅ **Mandatory:** Log structured error details server-side (`console.error` with error type, stack, and context) and return standardized RFC 7807 problem details to the client without leaking internal infrastructure details.
+- ✅ **Mandatory:** Log structured error details server-side (`console.error` with error type, stack, and context) and return a standardized error envelope (or RFC 9457 `application/problem+json`) to the client without leaking internal infrastructure details.
 
 ### 4. Naked Runtime `process.env` Access is BANNED
 - ❌ **Prohibited:** Accessing raw environment variables directly throughout business logic (e.g., `const key = process.env.STRIPE_SECRET_KEY`).
@@ -71,7 +71,7 @@ Every mutation endpoint and business-critical route must progress through these 
  6. [Resilient Fetch & DB]      ➔ (Timeout AbortController + Circuit Breakers)
             │
             ▼
- 7. [Structured JSON Envelope]  ➔ (RFC 7807 Standard Error & Success Formats)
+ 7. [Structured JSON Envelope]  ➔ (Standard Error & Success Formats)
 ```
 
 ---
@@ -80,12 +80,13 @@ Every mutation endpoint and business-critical route must progress through these 
 
 ### 1. Strict Runtime Validation & DTOs via Zod
 Every piece of data entering or leaving an endpoint must be validated through strict Zod schemas.
-In Next.js 15+ Route Handlers, always await dynamic route `params` before validating (`const { id } = await params;`):
+In Next.js 15+ Route Handlers, always await dynamic route `params`, `cookies()`, and `headers()` before reading (`const { id } = await params;`):
 ```typescript
 import { z } from "zod";
 
 export const CreateOrderSchema = z.object({
-  productId: z.string().uuid("Invalid product ID format"),
+  // Supports UUIDv4/v7 (Zod v4 z.uuid()), ULID, or Nanoid depending on entity ID format
+  productId: z.string().min(10).max(64),
   quantity: z.number().int().min(1).max(100),
   currency: z.enum(["USD", "EUR", "TRY"]),
   shippingAddress: z.object({
@@ -99,19 +100,28 @@ export type CreateOrderDTO = z.infer<typeof CreateOrderSchema>;
 ```
 
 ### 2. Idempotency & Distributed Locking (Zero Race Conditions)
-Every financial or state-altering `POST/PUT` mutation must honor an `Idempotency-Key` header with atomic locking:
+Every financial or state-altering `POST/PUT` mutation must honor an `Idempotency-Key` header with owner-safe atomic locking:
 ```typescript
+const RELEASE_LOCK_LUA = `
+  if redis.call("get", KEYS[1]) == ARGV[1] then
+    return redis.call("del", KEYS[1])
+  else
+    return 0
+  end
+`;
+
 export async function handleIdempotentMutation<T>(key: string, fn: () => Promise<T>): Promise<T> {
-  // 1. Check if already processed
   const cachedResponse = await redis.get(`idempotency:${key}`);
   if (cachedResponse) {
     return JSON.parse(cachedResponse) as T;
   }
 
-  // 2. Acquire atomic distributed lock (NX=Not Exists) to eliminate TOCTOU race conditions
-  const acquiredLock = await redis.set(`idempotency:lock:${key}`, "processing", "EX", 30, "NX");
+  // Unique lock token prevents releasing another worker's lock after TTL expiry
+  const lockToken = crypto.randomUUID();
+  // Note: @upstash/redis uses redis.set(k, lockToken, { ex: 30, nx: true })
+  const acquiredLock = await redis.set(`idempotency:lock:${key}`, lockToken, "EX", 30, "NX");
   if (!acquiredLock) {
-    throw new Error("Concurrent operation in progress for this idempotency key. Please retry shortly.");
+    throw new ConflictError("Concurrent operation in progress for this idempotency key.");
   }
 
   try {
@@ -119,7 +129,7 @@ export async function handleIdempotentMutation<T>(key: string, fn: () => Promise
     await redis.set(`idempotency:${key}`, JSON.stringify(result), "EX", 86400); // 24-hour TTL
     return result;
   } finally {
-    await redis.del(`idempotency:lock:${key}`);
+    await redis.eval(RELEASE_LOCK_LUA, 1, `idempotency:lock:${key}`, lockToken);
   }
 }
 ```
@@ -142,13 +152,16 @@ export async function fetchWithTimeout(url: string, options: RequestInit = {}, t
 ```
 
 ### 4. Quota & Token Budget Guard
-Protect against runaway LLM or external API costs:
+Protect against runaway LLM or external API costs (check/reserve atomically, set monthly TTL, and roll back on rejection):
 ```typescript
 export async function enforceTokenBudget(orgId: string, estimatedTokens: number) {
-  const currentUsage = await redis.incrby(`usage:${orgId}:${currentMonth()}`, estimatedTokens);
+  const usageKey = `usage:${orgId}:${currentMonth()}`;
   const monthlyLimit = await getOrgMonthlyTokenLimit(orgId);
+  const currentUsage = await redis.incrby(usageKey, estimatedTokens);
+  await redis.expire(usageKey, 60 * 60 * 24 * 35); // 35-day auto-cleanup
 
   if (currentUsage > monthlyLimit) {
+    await redis.decrby(usageKey, estimatedTokens); // Roll back rejected request
     throw new QuotaExceededError("Monthly token budget exhausted. Please upgrade your plan.");
   }
 }

@@ -8,6 +8,7 @@
 
 1. **Strict TypeScript Typing:**
    - Kod içerisinde `any` tipi veya `as unknown as Type`, `// @ts-ignore`, `// @ts-expect-error`, `/* eslint-disable */` ile tip kontrolünü atlatmak kesinlikle YASAKTIR. Tüm API yanıtları, props ve state'ler strict arayüzler (`interface` / `type`) ile tiplenecektir.
+   - **Yeni HTML Öznitelikleri İstisnası:** `popover="hint"`, `commandfor`, `interestfor` gibi henüz `@types/react` içinde yer almayan standart DOM öznitelikleri için `as any` cast'i yerine `types/react.d.ts` içinde `declare module 'react'` module augmentation kullanılır.
 2. **Null & Undefined Guards:**
    - `.toFixed()`, `.map()`, `.length`, `.slice()` gibi metod çağrılarında null crash riskine karşı `(val ?? 0).toFixed(2)` şeklinde guard konulacaktır.
 3. **XSS Güvenlik Protokolü:**
@@ -28,10 +29,11 @@
    - **UI / Full-Stack:** Canlı sunucu (`localhost`) ayağa kaldırılıp **gerçek tarayıcıda** (Playwright E2E veya `browser` subagent / `browsermcp`) test edilmelidir: tıklama, form gönderme, sayfa yenileme sonrası kalıcılık, `console.error` / `pageerror` sıfırlığı, ağda beklenmedik `4xx/5xx` olmaması ve mobil (`375px`) yatay taşma kontrolü.
    - **Backend / API / DB:** Mocklanmış birim testleri yerine gerçek çalışan endpoint'e HTTP istekleri veya gerçek test veritabanı üzerinden entegrasyon testleri (`200/201` başarı + `400/401/403/422` hata senaryoları + DB kalıcılığı) çalıştırılmalıdır.
    - **CLI / Kütüphane / Script:** Araç gerçek argümanlar ve örnek girdi dosyalarıyla uçtan uca çalıştırılıp gerçek stdout/stderr çıktısı, üretilen dosya ve exit code doğrulanmalıdır (statik `tsc` ile yetinilemez).
-   - **Dürüst Kapsam Kuralı:** Eğer ortam kısıtı nedeniyle canlı sunucu veya tarayıcı testi çalıştırılamadıysa, ajan *"Sadece statik build/typecheck geçti; canlı çalışma zamanı ve E2E DOĞRULANMADI"* demek zorundadır.
-   - **Sahte Doğrulama Yasağı (Anti-Self-Attestation):** `Autonomous Task Audit Summary` karnesinde bildirilen her doğrulama (hem statik hem canlı test), oturumda fiilen çalıştırılmış komutun veya tarayıcı/API testinin gözlemlenen gerçek çıktı kanıtını içermek ZORUNDADIR.
-   - **Kümülatif 3 Deneme Sınırı (Circuit Breaker):** Eğer düzeltmeler toplamda 3 denemede (`attempts <= 3`) hatayı sıfırlayamazsa, ajan sonsuz döngüye girmeden durmalı ve kök nedeni terminal çıktılarıyla kullanıcıya raporlamalıdır. Hata türü veya dosya değiştiğinde sayaç **kesinlikle sıfırlanmaz**.
-   - **Genişletilmiş Yıkıcı Komut Yasağı:** Otonom düzeltme esnasında `git reset --hard`, `git clean -fd`, `git checkout -- .`, `git restore .`, `rm -rf`, `DROP TABLE`, `npm install --force` komutları ve mevcut dosyayı `read_file` ile okumadan `write_file` (`Overwrite: true`) ile körlemesine ezmek kesinlikle YASAKTIR.
+   - **Değiştirilen Akış & Temizlik Şartı:** Testler mutlaka değiştirilen rotayı/formu/mutasyonu + negatif senaryoları (`400/401/403/422`) kapsamalıdır; yalnızca `GET /` `200 OK` veya `status < 500` gibi yüzeysel kontroller geçersizdir. Testte üretilen geçici veri ve daemon sunucular işlem sonunda temizlenir.
+   - **Dürüst Kapsam Kuralı (`UNVERIFIED` Kanıtı):** Canlı sunucu/tarayıcı testi yalnızca ortam engeli (eksik DB kimlik bilgisi, sandbox port kilidi veya başarısız başlatma çıktısı) kanıtlandığında `UNVERIFIED` olarak raporlanabilir; zaman kazanmak için keyfi `UNVERIFIED` beyanı yasaktır.
+   - **Sahte Doğrulama Yasağı (Anti-Self-Attestation):** `Autonomous Task Audit Summary` karnesinde bildirilen her doğrulama, oturumda fiilen çalıştırılmış komutun veya tarayıcı/API testinin gözlemlenen gerçek çıktı kanıtını içermek ZORUNDADIR.
+   - **Kümülatif 3 Deneme Sınırı (Circuit Breaker `attempts >= 3`):** Her başarısız derleme/test komutu sayacı 1 artırır (alt ajan/`swarm` denemeleri ebeveyn kotasına dahildir). Toplam 3 başarısız denemede (`attempts >= 3`) ajan durmalı ve kök nedeni terminal çıktılarıyla raporlamalıdır; hata türü veya dosya değiştiğinde sayaç sıfırlanmaz.
+   - **Genişletilmiş Yıkıcı Komut Yasağı:** Otonom düzeltme esnasında POSIX/PowerShell (`rm -rf`, `Remove-Item -Recurse -Force`, `del /s /q`), Git (`git reset --hard`, `git clean -fd`, `git clean -fdx`, `git checkout -- .`, `git restore .`, `git stash drop`, `git push --force`), SQL/ORM (`DROP TABLE`, `TRUNCATE`, koşulsuz `DELETE FROM`, `prisma db push --force-reset`, `drizzle-kit push --force`), paket (`npm/pnpm/yarn --force`) komutları ve `read_file` öncesi `write_file` (`Overwrite: true`) veya shell yönlendirmesi (`>`, `Set-Content`) ile dosya ezmek YASAKTIR.
 2. **4 Bütünlük Sütunu Denetimi:**
    - **1. CSS/Stil Bütünlüğü** (Taşma, kırılma yok)
    - **2. DOM/İçerik Bütünlüğü** (Boş beyaz ekran riski yok)

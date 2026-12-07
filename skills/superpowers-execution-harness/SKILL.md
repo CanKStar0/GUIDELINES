@@ -21,7 +21,7 @@ The following AI habits and execution shortcuts are **STRICTLY PROHIBITED**:
 ### 2. Bypassing Type Errors with `@ts-ignore` or `any` is BANNED
 - ❌ **Prohibited:** Silencing TypeScript compiler errors by slapping `// @ts-ignore`, `// @ts-nocheck`, `// @ts-expect-error`, `/* eslint-disable */`, or casting `(data as any)` / `(data as unknown as SpecificType)` onto broken code.
 - 💣 **Failure Mode:** Destroys type safety guarantees across the codebase, resulting in catastrophic `TypeError: Cannot read properties of undefined` crashes in production.
-- ✅ **Mandatory:** Type errors must be fixed properly via correct generics, strict interface definitions, discrimination unions, or Zod parsing.
+- ✅ **Mandatory:** Type errors must be fixed properly via correct generics, strict interface definitions, discrimination unions, or Zod parsing. For newly shipped standard HTML attributes not yet in `@types/react` (e.g., `popover="hint"`, `commandfor`), use `declare module 'react'` augmentation instead of `as any`.
 
 ### 3. Blind File Overwrites (No Pre-Read) are BANNED
 - ❌ **Prohibited:** Rewriting an entire file from chat memory without inspecting the actual live file first.
@@ -50,16 +50,11 @@ The following AI habits and execution shortcuts are **STRICTLY PROHIBITED**:
    - If a file has already been read in this conversation session, reuse working memory; never read the same file repeatedly.
 4. **Root-Cause Remediation (Anti-Regression):**
    - Superficial patches are banned. Resolve null pointer risks, CSS overflow bounds, and API failure modes at the architectural root.
-5. **2-Stage Verification Gate (Static + Real Runtime) & Cumulative Circuit Breaker:**
-   - **Stage 1 (Static):** `npm run build` / `npx tsc --noEmit` must pass with **Exit Code 0** (necessary, never sufficient on its own).
-   - **Stage 2 (Real Runtime & E2E):** Start the app/server and verify real behavior:
-     - *UI / Full-Stack:* Run Playwright E2E or live browser (`browser` subagent / `browsermcp`) checks: real clicks, form submissions, post-reload persistence, zero `console.error`/`pageerror`, zero unexpected 4xx/5xx network responses, and 375px mobile overflow check.
-     - *Backend / API:* Send real HTTP requests (happy path + `400/401/403/422` failure paths) and verify real DB persistence.
-     - *CLI / Library / Script:* Execute the actual binary/script with real arguments and fixture inputs, verifying stdout/stderr, generated files, and exit codes (never rely on static `tsc` alone).
-     - *Honest Scope:* If runtime/browser verification cannot run in the current environment, explicitly report runtime behavior as `UNVERIFIED` rather than claiming it works.
-   - **Cumulative Circuit Breaker (`attempts <= 3`):** If verification fails 3 cumulative times across the task, halt immediately. Do NOT reset the counter when error messages or target files change. Report findings and logs to the user.
-6. **Expanded Destructive Command Ban:**
-   - The shell must NEVER execute destructive git, package, or filesystem commands (`git reset --hard`, `git clean -fd`, `git checkout -- .`, `git restore .`, `rm -rf`, `DROP TABLE`, `npm install --force`), nor blindly overwrite unread files via `write_file`. Uncommitted user code must never be overwritten.
+5. **2-Stage Verification Gate & Circuit Breaker (SSOT: `rules/02_code_integrity_and_verification.md`):**
+   - **Stage 1 (Static):** `npm run build` / `npx tsc --noEmit` Exit Code 0 (necessary, never sufficient).
+   - **Stage 2 (Real Runtime & E2E):** Verify the *changed* flow (happy path + negative `400/401/403/422` paths) via live browser/Playwright, real HTTP+DB, or CLI execution with fixture cleanup. Report `UNVERIFIED` **only** with concrete blocker command/output evidence.
+   - **Cumulative Circuit Breaker (`attempts >= 3`):** Every failed build/test run (including subagent/swarm retries) increments the task-wide counter; halt at 3.
+6. **Expanded Destructive Command Ban:** Follow the full POSIX/PowerShell/Git/SQL/package ban in `rules/02_code_integrity_and_verification.md`. Never clobber unread files via `write_file` or shell redirection.
 
 ---
 
@@ -69,7 +64,7 @@ The following AI habits and execution shortcuts are **STRICTLY PROHIBITED**:
   1. *Symptom:* Concrete error message or runtime stack trace.
   2. *Root Cause:* Underlying architectural or logic failure.
   3. *Permanent Fix:* Side-effect-free remediation.
-  4. *Memory Record:* One-sentence actionable lesson logged to `.agent/memory.json` (Max 10 rules).
+  4. *Memory Record:* One-sentence actionable lesson logged to `.agent/memory.json` (only if `.agent/` is in `.gitignore`; otherwise `<appDataDir>\brain\<conversation-id>/scratch/memory.json`, max 10 rules).
 - **Smart Context Window:**
   - Never ingest 50 turns of stale transcripts; rely only on the immediate intent (last 1–2 turns) and live disk code.
 

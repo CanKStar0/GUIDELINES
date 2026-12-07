@@ -17,7 +17,8 @@ Bu projede çalışırken tüm temel kurallar ve uzmanlıklar aşağıdaki merke
 > `<GLOBAL_GUIDELINES_ROOT>` değeri; yerel ortamdaki `GUIDELINES` reposunun mutlak veya göreceli yoludur (Örn. Windows: `C:/Users/<Kullanıcı>/Desktop/GUIDELINES` veya `D:/GUIDELINES`, macOS/Linux: `~/GUIDELINES` veya komşu dizin `../GUIDELINES`). Tüm araçlar (Antigravity, Cursor, Claude Code, Codex) evrensel düz taksim (`/`) yolunu tanır.
 
 - **Merkezi Anayasa:** `<GLOBAL_GUIDELINES_ROOT>/MASTER_AGENT_CONSTITUTION.md`
-- **Global Yetenekler:** `<GLOBAL_GUIDELINES_ROOT>/skills/`
+- **Global Kurallar:** `<GLOBAL_GUIDELINES_ROOT>/rules/` (`00_global_agent_protocol.md`, `02_code_integrity_and_verification.md`)
+- **Global Yetenekler:** `<GLOBAL_GUIDELINES_ROOT>/skills/` (`master-orchestrator` üzerinden dinamik yükleme)
 
 ### Proje İhtiyacına Göre Devreye Alınacak Başlıca Global Yetenekler:
 - `<Görev Alanı>` ➔ `<GLOBAL_GUIDELINES_ROOT>/skills/<global-skill>/SKILL.md`

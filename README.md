@@ -1,12 +1,6 @@
 # 🧠 GUIDELINES: Universal AI Agent Constitution & Skill Hub
 
 <p align="center">
-  <a href="https://findfreeapi.com" target="_blank" rel="noopener noreferrer">
-    <img src="https://findfreeapi.com/api/badge/developer?style=flat" alt="FreeAPI Verified Developer" />
-  </a>
-  <a href="https://findfreeapi.com" target="_blank" rel="noopener noreferrer">
-    <img src="https://findfreeapi.com/api/badge/directory?style=flat" alt="FreeAPI Directory" />
-  </a>
   <img src="https://img.shields.io/badge/Antigravity-Supported-4285F4?logo=google&logoColor=white" alt="Antigravity" />
   <img src="https://img.shields.io/badge/Cursor-Compatible-000000?logo=cursor&logoColor=white" alt="Cursor" />
   <img src="https://img.shields.io/badge/Claude_Code-Ready-D97706?logo=anthropic&logoColor=white" alt="Claude Code" />
@@ -147,16 +141,6 @@ Copy [PROJECT_AGENT_TEMPLATE.md](./PROJECT_AGENT_TEMPLATE.md) into your project 
 * **Cursor:** Reads root `AGENTS.md` natively as the project-wide system instruction.
 * **Claude Code:** Automatically indexes `AGENTS.md` on startup as project context.
 * **GitHub Copilot / OpenAI Codex:** Uses `AGENTS.md` as the open-standard context baseline.
-
----
-
-## 🌐 Developer Ecosystem & Live Free APIs
-
-When prototyping or bootstrapping full-stack apps with your AI agents, utilize the [FindFreeAPI.com](https://findfreeapi.com) open infrastructure:
-
-- **500+ Curated Public REST APIs:** [findfreeapi.com/explorer](https://findfreeapi.com/explorer)
-- **Zero-Authentication Filter:** Instant access to APIs that require no API keys or setup.
-- **Dynamic Status Badges:** Generate live SVG status badges at [findfreeapi.com/badge](https://findfreeapi.com/badge).
 
 ---
 

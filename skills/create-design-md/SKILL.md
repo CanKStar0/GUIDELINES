@@ -187,21 +187,45 @@ When modifying existing UI, never trigger a blind, chaotic redesign. Select and 
 2. **Empty State:** Provide helpful zero-state instructions with a clear primary action button.
 3. **Error State:** Wrap boundaries with descriptive error alerts and a retry trigger.
 4. **Overflow & Long Text:** Wrap long text in `truncate` or `line-clamp-2`; verify layout with 50-character strings.
-5. **Mobile Viewport Test:** Check `h-dvh` usage and safe-area padding (`pb-safe`).
+5. **Mobile Viewport Test:** Check `h-dvh` usage and safe-area padding (`pb-[env(safe-area-inset-bottom)]` or `@utility pb-safe`).
 
 ---
 
-### Playbook 8: `/critique` & Playbook 9: `/audit`
+### Playbook 8: `/colorize` (Semantic OKLCH & Contrast)
+**Trigger:** User asks to "fix colors", "add dark mode", or "replace raw hex values".
+1. **Map to 60-30-10 Tokens:** Replace raw hex/arbitrary classes with `DESIGN.md` semantic tokens (`background`, `surface`, `foreground`, `muted`, `primary`, `border`).
+2. **OKLCH & Contrast Check:** Define light/dark tokens in `@theme` / CSS variables using OKLCH and verify 4.5:1 text / 3:1 UI contrast.
+
+---
+
+### Playbook 9: `/layout` (Reading Flow & Visual Rhythm)
+**Trigger:** User asks to "fix layout hierarchy", "break up identical card grids", or "improve flow".
+1. **Break Identical Grids:** Replace copy-paste 3x3 card grids with content-informed layouts (Bento, master-detail, asymmetric split).
+2. **Grouping & Rhythm:** Keep related items tight (4–8px) and distinct groups separated (24–32px); constrain prose to `max-w-prose`.
+
+---
+
+### Playbook 10: `/animate` & Playbook 11: `/delight`
+- **`/animate`:** Add compositor-only (`transform`, `opacity`) micro-interactions (`<= 200ms`, crisp ease-out, zero layout-property transitions, respect `prefers-reduced-motion`).
+- **`/delight`:** Add one purposeful, brand-aligned tactile detail (keyboard shortcut hint, subtle optimistic state feedback, crisp empty-state action) without decorative bloat.
+
+---
+
+### Playbook 12: `/critique` & Playbook 13: `/audit`
 **`/critique` (Design Director Review):**
 1. Evaluate primary visual focus: Does the eye immediately know where to look first?
 2. Evaluate cognitive load: Are there more than 7 distinct concepts competing for attention?
 3. Evaluate brand resonance: Does the design feel bespoke to the `PRODUCT.md` archetype?
 
 **`/audit` (Technical Quality Verification):**
-1. Verify WCAG 2.2 AA contrast ratios (4.5:1 text, 3:1 components).
-2. Verify touch target sizes (minimum 44x44px for touchable controls).
-3. Verify zero layout shift (CLS) during transitions.
-4. Verify keyboard accessibility (`Tab`, `Escape`, visible focus rings).
+Verify WCAG 2.2 AA contrast (4.5:1 / 3:1), touch targets (44x44px mobile / 24x24px desktop), zero CLS, and keyboard navigation (`Tab`, `Escape`, focus restoration) per `bespoke-frontend-master`.
+
+---
+
+### Playbook 14: `/shape` (Pre-Code Conceptual Framing)
+**Trigger:** Starting a new feature or surface with unclear structure.
+1. Define the primary user task, information hierarchy, and 5 UI states before writing JSX.
+2. Confirm alignment with `PRODUCT.md` anti-goals and `DESIGN.md` density tier.
 
 ---
 

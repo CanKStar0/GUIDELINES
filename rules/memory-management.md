@@ -23,7 +23,7 @@ Ajan her turda tüm sohbet geçmişini tekrar tekrar okumak yerine şu 4 katmanl
 ## 📏 2. HAFIZA & DERS YÖNETİM KURALLARI (HERMES MEMORY)
 
 1. **Sıkı Boyut Sınırı (Max 10 Madde / 150 Token - FIFO):**
-   - Hafıza dosyaları (`.agent/memory.json`) asla ham log çöplüğü olamaz.
+   - Hafıza dosyaları (yalnızca `.gitignore` içinde ise `.agent/memory.json`, aksi halde `<appDataDir>\brain\<conversation-id>/scratch/memory.json`) asla ham log çöplüğü olamaz.
    - Maksimum **10 ders/madde** barındırabilir. 11. kural geldiğinde en eski kayıt silinir (FIFO).
 2. **Kural Birleştirme (Consolidation):**
    - Benzer hatalar tek bir birleşik kurala indirgenir.

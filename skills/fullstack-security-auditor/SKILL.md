@@ -65,14 +65,14 @@ export async function verifyPassword(hash: string, plain: string): Promise<boole
   return await argon2.verify(hash, plain);
 }
 ```
-- **Modern Next.js 15+ / RSC Auth:** Prefer **Better-Auth** or **Auth.js v5** (avoid deprecated Lucia Auth). Never rely solely on Next.js `middleware.ts` for authorization; always re-verify `session?.user?.id` inside every Server Action, Route Handler, and RSC data-fetch boundary.
+- **Modern Next.js 15/16+ & RSC Auth:** Prefer **Better-Auth** or **Auth.js v5** (avoid deprecated Lucia Auth). Never rely solely on `middleware.ts` (Next.js 15) or `proxy.ts` (Next.js 16+) for authorization; enforce a Data Access Layer (DAL) that re-verifies `session?.user?.id` (remembering `await cookies()` / `await headers()` are async) inside every Server Action, Route Handler, and RSC data-fetch boundary. Validate `Origin`/`Host` headers on state-changing custom Route Handlers.
 
 ### 4. HTTP Security Headers
-Injected at middleware or reverse proxy (`next.config.js` / Cloudflare) layers:
+Injected at `proxy.ts` / `middleware.ts` or reverse proxy (`next.config.ts` / Cloudflare) layers:
 ```typescript
 export const securityHeaders = [
-  // Strict CSP: Never use 'unsafe-eval' or permissive 'unsafe-inline' scripts in production; use nonces or strict hashes
-  { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' https:; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" },
+  // Strict CSP: Never use 'unsafe-eval', 'unsafe-inline' scripts, or open 'https:' wildcards in script-src; use per-request nonces or 'strict-dynamic'
+  { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

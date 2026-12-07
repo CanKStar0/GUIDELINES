@@ -1,32 +1,41 @@
 ---
 name: antigravity-guide
-description: "Comprehensive guide, quick reference, and sitemap for Google Antigravity (AGY), CLI, IDE, subagents, and background scheduling."
+description: "Comprehensive guide, quick reference, and sitemap for Google Antigravity (AGY), CLI, IDE, subagents, swarms, workflows, and background scheduling."
 ---
 
 # 🚀 Google Antigravity (AGY) Quick Reference & Guide
 
-Google Antigravity (AGY) is an advanced agentic AI coding environment equipped with autonomous subagent delegation, background scheduling, multi-tiered rule hierarchies, and interactive generative UI rendering.
+Google Antigravity (AGY) is an agentic AI coding environment equipped with autonomous subagent delegation, multi-agent swarms, Python workflow orchestration, background scheduling, MCP/marketplace integrations, and interactive generative UI rendering.
 
 ---
 
-## 🛠️ 1. Subagent Orchestration (`invoke_subagent` & `manage_subagents`)
+## 🛠️ 1. Subagent, Swarm & Workflow Orchestration
 
-Utilized for complex, multi-step tasks or parallelized research workflows:
-- **`define_subagent`:** Programmatically defines a specialized subagent for the conversation duration.
-- **`invoke_subagent`:** Launches one or more background subagents concurrently (`Model: "inherit" | "flash" | "pro"`).
-- **`manage_subagents`:** Inspects live subagent state (`list`) or cancels tasks (`kill | kill_all`).
-- **`send_message`:** Coordinates two-way inter-agent communication.
+- **`define_subagent` / `invoke_subagent`:** Launches background subagents (`Model: "inherit" | "flash_lite" | "flash" | "pro"`, `Workspace: "inherit" | "branch" | "share"`). Pass `"flash"` by default for `browser` subagents.
+- **`manage_subagents` / `send_message`:** Inspects (`list`), terminates (`kill` / `kill_all`), or messages active subagents.
+- **`swarm`:** Coordinates a shared-board team (`status`, `models`, `add`, `model`, `kill`, `title`). Only use when `/swarm` is invoked, a skill instructs it, or a swarm is already active.
+- **`run_workflow`:** Runs a Python orchestration script (`agent`, `parallel`, `pipeline`, `phase`) for large fan-outs or staged pipelines.
+- **`ask_question`:** Prompts the user with structured single/multi-select clarifications before proceeding on ambiguous requirements.
 
 ---
 
 ## ⏰ 2. Background Scheduling & Timers (`schedule`)
 
-- **One-Shot Timers:** Dispatches high-priority reminder notifications after a set delay (`DurationSeconds: 300`).
-- **Recurring Cron Schedules:** Runs automated health checks, background polling, or recurring status audits (`CronExpression: "*/5 * * * *"`).
+- **One-Shot Timers (`DurationSeconds`):** High-priority wakeup after a delay (never use shell `sleep`).
+- **Recurring Cron (`CronExpression`):** Runs automated checks (`"*/5 * * * *"`). Manage active tasks with `manage_task` (`list`, `status`, `send_input`, `kill`).
 
 ---
 
-## 📑 3. Artifact & Generative UI Architecture
+## 🔌 3. MCP Servers & Marketplace
 
-- Structured reports, architectural plans, and diagrams are saved in `<appDataDir>\brain\<conversation-id>/` as persistent artifacts.
-- The `generative_ui` skill renders interactive HTML/Tailwind widgets directly inline in chat or standalone viewer panels.
+- **`list_plugin_accounts`:** Checks connected plugin accounts (`AGY_ACCOUNT=<account>` for multi-account CLIs).
+- **`call_mcp_tool` / `list_resources` / `read_resource`:** Calls lazy-loaded MCP tools after reading their schema in `<appDataDir>\mcp\<serverName>\`.
+- **`search_marketplace`:** Searches plugins and skills in the Agent Marketplace; suggest via `<plugin-card catalog-id="<id>"></plugin-card>` without installing directly.
+
+---
+
+## 📑 4. Artifact, Rules & Generative UI Architecture
+
+- **Artifacts & Scratch:** Reports and plans live in `<appDataDir>\brain\<conversation-id>/`; temporary scripts live in `scratch/` under that folder.
+- **Rule Discovery:** Antigravity loads `GEMINI.md`, `AGENTS.md`, `.agents/rules/*.md`, and `~/.gemini/GEMINI.md` (skills load from `~/.gemini/config/skills/` via `skills.json`).
+- **Generative UI:** The built-in `generative_ui` skill renders interactive HTML/Tailwind widgets inline or in standalone viewer panels.

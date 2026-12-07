@@ -26,8 +26,8 @@ Antigravity, Cursor, Claude veya herhangi bir AI runtime'ında çalışan TÜM A
 - Büyük dosyalarda gereksiz tam dosya dökmek yerine, ilgili fonksiyon veya satır aralığı hedeflenmelidir.
 
 ### ⚡ D. Küçük İşler İçin Hızlı Şerit (Fast-Track Sınırı)
-- **Fast-Track İstisnası:** Sadece tek dosyalık, 15 satırın altındaki kozmetik görsel düzeltmeler (CSS sınıfları, renk/padding/tipografi), çoklu dil sözlüklerindeki (`en.json`, `tr.json`) senkron metin/çeviri değişiklikleri veya basit bilgi sorularında geçerlidir. Bu durumda 5 parçalı uzun rapor yerine tek satırlık `Devredeki Uzmanlıklar` başlığı ve doğrudan kısa yanıt/çözüm sunulur.
-- **Anti-Evasion (Kapsam Dışı) Kuralı:** API rotaları, veritabanı şemaları/sorguları, kimlik doğrulama/güvenlik, ödeme akışları, asenkron veri çekme ve durum makineleri KESİNLİKLE Fast-Track kapsamına sokulamaz. Ajan bu alanları "basit UI düzenlemesi" diye etiketleyip kalite kapılarından kaçamaz.
+- **Fast-Track İstisnası:** Yalnızca görev toplamında (`git diff --stat` ile doğrulanan) tek dosyalık, 15 satırın altındaki salt kozmetik CSS/renk/padding/tipografi düzeltmeleri, i18n sözlük metin değişiklikleri veya salt bilgi sorularında geçerlidir. Çoklu turlara bölerek (`salami slicing`) 15 satır sınırını aşmak yasaktır.
+- **Anti-Evasion (Kapsam Dışı) Kuralı:** API rotaları, veritabanı şemaları/sorguları, kimlik doğrulama/güvenlik, ödeme akışları, asenkron veri çekme, durum makineleri ve davranışsal JSX değişiklikleri (`onClick`, koşullu render, form/state) KESİNLİKLE Fast-Track kapsamına sokulamaz.
 
 ---
 
@@ -36,12 +36,13 @@ Antigravity, Cursor, Claude veya herhangi bir AI runtime'ında çalışan TÜM A
 
 ---
 
-## 👑 3. Zorunlu Master Orchestrator & Autonomous Task Auditor Enjeksiyonu
-- Her yeni görevde ve kullanıcı mesajında **`master-orchestrator`** ve **`autonomous-task-auditor`** İSTİSNASIZ otomatik olarak devrededir.
-- **Zorunlu Başlık Formatı:** Ajan yanıtının en başında devreye alınan uzmanlıkları kullanıcıya açıkça bildirmek ZORUNDADIR:
+## 👑 3. Zorunlu Master Orchestrator & Başlık Kuralı
+- Her yeni görevde **`master-orchestrator`** ve **`autonomous-task-auditor`** devrededir; diğer alan skill'leri yalnızca ihtiyaç halinde (on-demand) yüklenir.
+- **Zorunlu Başlık Formatı:** Yanıtın başında devreye alınan uzmanlıkları bildir:
   ```markdown
   > 🛡️ **Devredeki Uzmanlıklar:** `master-orchestrator` + `autonomous-task-auditor` + [`ilgili-alan-skill`]
   ```
+- **İstisna:** `simple-issue-description` veya `humanizer` (embedded mod) gibi AI/meta etiketini yasaklayan skill'lerde başlık eklenmez.
 
 ---
 
