@@ -24,7 +24,13 @@ description: "Ultra-lean Skill Router. Lists every skill by name and one-line pu
 | `seo-growth-architect` | Implements Next.js metadata, JSON-LD Schema, Core Web Vitals, AEO/GEO structure, and typed GA4 DataLayer. |
 | `saas-growth-marketing` | Manages `.agents/product-marketing.md`, conversion copywriting, CRO, pSEO, free tools, and directory rules. |
 | `freelance-b2b-outbound` | Runs 4-branch prospecting, high-deliverability cold email outbound, and evidence-based sales enablement. |
+| `tr-marketplace-sales` | Builds R10.net commercial sales threads, Bionluk 3-tier gigs/SEO tags, and 60s buyer first replies. |
+| `b2b-data-productization` | Cleans, dedupes, ICP-scores, and packages raw B2B CSV/Excel lists into sellable products & lead magnets. |
 | `image-generation-studio` | Generates text-free 8K commercial product and hero image prompts with studio lighting and floor shadows. |
+| `social-media-engine` | Multi-project social media strategist, 3-slide carousel producer, and full-article GZT animated Reels director. |
+| `remotion-shorts-skill` | JSON-driven 1080x1920 kinetic-text Remotion shorts renderer with safe-zone checks and SFX. |
+| `remotion-best-practices` | Remotion React video composition, animation, caption, and rendering best practices. |
+| `motion-craft` | Distilled UI & video motion choreography, 3-layer depth, 1/3 limits, beat-sync cutting, and 10 GPU-safe UI rules. |
 | `simple-issue-description` | Converts rough bug reports, PRs, or feature notes into short, behavior-focused plain-language issues. |
 | `humanizer` | Strips 26 structural/lexical AI writing tells while preserving facts, voice, and code blocks. |
 | `antigravity-guide` | Reference for Antigravity subagent orchestration (`invoke_subagent`), `schedule` timers, and artifacts. |

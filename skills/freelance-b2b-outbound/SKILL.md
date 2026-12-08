@@ -72,7 +72,7 @@ Distilled rules for finding qualified clients, writing high-reply multi-channel 
 - **Scannable in 3 seconds:** Bold headers, short bullets, clear next step.
 - **Evidence-backed claims:** `"Why we win"` requires real proof (metrics, case study, verifiable audit). Without proof, label advantages as hypotheses or mark `[NEED: ...]`.
 - **Honest "where we lose":** Explicitly stating when you are *not* the right fit builds immediate buyer trust.
-- **Templates:** Use [references/outbound-templates.md](./references/outbound-templates.md) for EN/TR cold emails, WhatsApp follow-ups, R10/Bionluk replies, one-pagers, and objection responses.
+- **Templates & Playbooks:** Use [references/outbound-templates.md](./references/outbound-templates.md) for EN/TR cold emails, WhatsApp follow-ups, R10/Bionluk replies, and one-pagers; use [references/proposals-and-negotiation.md](./references/proposals-and-negotiation.md) for full B2B proposals, value-based pricing anchors, and deep objection/negotiation scripts.
 
 ---
 
