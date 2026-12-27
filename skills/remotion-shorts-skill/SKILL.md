@@ -128,7 +128,9 @@ client can. Then show the user the cover, the sheet and the MP4 path.
 (a different hook, theme or scene order, saved as its own JSON) so no two accounts post a
 near-duplicate.
 
-## 5. Post (WoopSocial, with confirmation)
+## 5. Post (WoopSocial — optional, with confirmation)
+
+> **Fallback when WoopSocial MCP is not connected:** If `social_accounts_list` / WoopSocial MCP tools are unavailable in the active environment, stop after Step 4 (deliver the verified MP4, `cover.jpg`, `sheet.jpg`, and per-platform captions) or guide the user to connect WoopSocial; never invent upload/post IDs.
 
 Read `references/woopsocial.md`. In short:
 

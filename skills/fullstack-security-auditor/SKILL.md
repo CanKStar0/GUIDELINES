@@ -53,7 +53,7 @@ The following security vulnerabilities are **STRICTLY PROHIBITED**:
 
 ### 3. Cryptographic Authentication & Modern Session Architecture
 - Passwords must never be stored in plain text or with obsolete hashes (MD5, SHA1, SHA256 without salting).
-- **Custom Password Hashing Baseline:** **Argon2id** or **Bcrypt (work factor >= 12)**:
+- **Custom Password Hashing Baseline:** **Argon2id** or **Bcrypt (work factor >= 12)** in a **Node.js runtime** (`export const runtime = "nodejs"` in Next.js App Router — native `argon2` C++ addons fail on Edge/Cloudflare Workers; use `@node-rs/argon2` for Node or WebCrypto `scrypt`/`PBKDF2` if Edge is strictly required):
 ```typescript
 import argon2 from "argon2";
 
@@ -70,9 +70,12 @@ export async function verifyPassword(hash: string, plain: string): Promise<boole
 ### 4. HTTP Security Headers
 Injected at `proxy.ts` / `middleware.ts` or reverse proxy (`next.config.ts` / Cloudflare) layers:
 ```typescript
+// Static baseline headers (next.config.ts / reverse proxy).
+// Note: Do NOT put 'strict-dynamic' in a static CSP without a per-request 'nonce-<random>' —
+// under CSP Level 3, 'strict-dynamic' ignores 'self' and blocks all Next.js hydration scripts without a nonce.
+// For strict nonce-based CSP ('strict-dynamic' + 'nonce-${nonce}'), generate headers dynamically in proxy.ts / middleware.ts.
 export const securityHeaders = [
-  // Strict CSP: Never use 'unsafe-eval', 'unsafe-inline' scripts, or open 'https:' wildcards in script-src; use per-request nonces or 'strict-dynamic'
-  { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" },
+  { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

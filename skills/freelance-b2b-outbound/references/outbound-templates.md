@@ -1,5 +1,7 @@
 # B2B Outbound, WhatsApp & Platform Templates (EN & TR)
 
+> Note: Never invent proof, case studies, or metrics. If verified results are missing, insert `[NEED: ...]` and ask the user.
+
 ## 1. Cold Email Pattern (`Observation → Problem → Proof → Ask`, ≤80 words)
 
 ### English (International B2B / SaaS)

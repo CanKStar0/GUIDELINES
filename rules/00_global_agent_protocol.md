@@ -26,8 +26,8 @@ Antigravity, Cursor, Claude veya herhangi bir AI runtime'ında çalışan TÜM A
 - Büyük dosyalarda gereksiz tam dosya dökmek yerine, ilgili fonksiyon veya satır aralığı hedeflenmelidir.
 
 ### ⚡ D. Küçük İşler İçin Hızlı Şerit (Fast-Track Sınırı)
-- **Fast-Track İstisnası:** Yalnızca görev toplamında (`git diff --stat` ile doğrulanan) tek dosyalık, 15 satırın altındaki salt kozmetik CSS/renk/padding/tipografi düzeltmeleri, i18n sözlük metin değişiklikleri veya salt bilgi sorularında geçerlidir. Çoklu turlara bölerek (`salami slicing`) 15 satır sınırını aşmak yasaktır.
-- **Anti-Evasion (Kapsam Dışı) Kuralı:** API rotaları, veritabanı şemaları/sorguları, kimlik doğrulama/güvenlik, ödeme akışları, asenkron veri çekme, durum makineleri ve davranışsal JSX değişiklikleri (`onClick`, koşullu render, form/state) KESİNLİKLE Fast-Track kapsamına sokulamaz.
+- **Fast-Track İstisnası:** Yalnızca görev toplamında (`git diff --stat` ile doğrulanan) tek dosyalık, 15 satırın altındaki salt kozmetik CSS renk/padding/tipografi düzeltmeleri, i18n sözlük metin değişiklikleri veya salt bilgi sorularında geçerlidir. Çoklu turlara bölerek (`salami slicing`) 15 satır sınırını aşmak yasaktır.
+- **Anti-Evasion (Kapsam Dışı) Kuralı:** API rotaları, veritabanı şemaları/sorguları, kimlik doğrulama/güvenlik, ödeme akışları, asenkron veri çekme, durum makineleri, davranışsal JSX değişiklikleri (`onClick`, koşullu render, form/state) ve görünürlük/katman/etkileşim etkileyen CSS değişiklikleri (`display`/`hidden`, `z-*`, `overflow-*`, `pointer-events-*`, `position`) KESİNLİKLE Fast-Track kapsamına sokulamaz.
 
 ---
 
@@ -42,7 +42,7 @@ Antigravity, Cursor, Claude veya herhangi bir AI runtime'ında çalışan TÜM A
   ```markdown
   > 🛡️ **Devredeki Uzmanlıklar:** `master-orchestrator` + `autonomous-task-auditor` + [`ilgili-alan-skill`]
   ```
-- **İstisna:** `simple-issue-description` veya `humanizer` (embedded mod) gibi AI/meta etiketini yasaklayan skill'lerde başlık eklenmez.
+- **İstisna:** `simple-issue-description` veya `humanizer` (embedded mod) gibi AI/meta etiketini yasaklayan skill'lerde başlık eklenmez. Üçüncü parti eklentiler (`modern-web-guidance` vb.) farklı atıf formatı veya `as any` önerse dahi `GUIDELINES` kuralları (`declare module 'react'` ve `Devredeki Uzmanlıklar` başlığı) önceliklidir.
 
 ---
 

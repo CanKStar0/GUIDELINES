@@ -71,10 +71,8 @@ export function calculateOrderSummary(items: CartItem[], discountCents = 0, ship
 import Stripe from "stripe";
 import { env } from "@/env"; // Validated startup Zod environment schema
 
-// Initialize with strongly typed config (never bypass with 'as any')
-const stripe = new Stripe(env.STRIPE_SECRET_KEY, {
-  typescript: true,
-});
+// Initialize Stripe client (modern Stripe SDKs are TypeScript-native; do not pass obsolete `typescript: true`)
+const stripe = new Stripe(env.STRIPE_SECRET_KEY);
 
 // Note: In Next.js App Router, extract rawBody safely:
 // const rawBody = Buffer.from(await req.arrayBuffer()); // or await req.text()
@@ -82,7 +80,8 @@ export async function handleStripeWebhook(rawBody: string | Buffer, signature: s
   let event: Stripe.Event;
 
   try {
-    event = stripe.webhooks.constructEvent(rawBody, signature, env.STRIPE_WEBHOOK_SECRET);
+    // Use constructEventAsync in Edge / Cloudflare Workers runtimes (WebCrypto)
+    event = await stripe.webhooks.constructEventAsync(rawBody, signature, env.STRIPE_WEBHOOK_SECRET);
   } catch (err: unknown) {
     const message = err instanceof Error ? err.message : "Unknown webhook verification error";
     throw new Error(`Webhook Signature Verification Failed: ${message}`);
@@ -100,8 +99,11 @@ export async function handleStripeWebhook(rawBody: string | Buffer, signature: s
     if (!orderId) {
       throw new Error(`Missing metadata.orderId on PaymentIntent ${paymentIntent.id}`);
     }
-    await transitionOrderStatus(orderId, "paid", { transactionId: paymentIntent.id });
-    await markWebhookEventProcessed(event.id);
+    // Atomically transition order status and record event.id in one DB transaction
+    await db.transaction(async (tx) => {
+      await transitionOrderStatus(tx, orderId, "paid", { transactionId: paymentIntent.id });
+      await markWebhookEventProcessed(tx, event.id);
+    });
   }
 
   return { received: true };
@@ -122,7 +124,19 @@ Order statuses must strictly transition through validated paths:
 ```
 
 ```typescript
-const VALID_TRANSITIONS: Record<string, string[]> = {
+export type OrderStatus =
+  | "draft"
+  | "pending_payment"
+  | "paid"
+  | "processing"
+  | "shipped"
+  | "delivered"
+  | "completed"
+  | "failed"
+  | "cancelled"
+  | "refunded";
+
+const VALID_TRANSITIONS: Record<OrderStatus, readonly OrderStatus[]> = {
   draft: ["pending_payment", "cancelled"],
   pending_payment: ["paid", "failed", "cancelled"],
   paid: ["processing", "refunded"],
@@ -135,8 +149,8 @@ const VALID_TRANSITIONS: Record<string, string[]> = {
   refunded: []
 };
 
-export function validateStateTransition(current: string, next: string) {
-  if (!VALID_TRANSITIONS[current]?.includes(next)) {
+export function validateStateTransition(current: OrderStatus, next: OrderStatus) {
+  if (!VALID_TRANSITIONS[current].includes(next)) {
     throw new Error(`Illegal order state transition: ${current} -> ${next}`);
   }
 }

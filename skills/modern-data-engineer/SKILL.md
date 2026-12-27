@@ -67,7 +67,7 @@ export const orders = pgTable("orders", {
   id: uuid("id").defaultRandom().primaryKey(),
   userId: uuid("user_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
   totalCents: integer("total_cents").notNull(), // Integer cent precision
-  status: orderStatusEnum("status").default("pending").notNull(),
+  status: orderStatusEnum("status").default("pending_payment").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
 }, (table) => [
   index("idx_orders_user_status_created").on(table.userId, table.status, table.createdAt.desc())

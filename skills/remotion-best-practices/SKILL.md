@@ -54,9 +54,9 @@ Run Studio without `--no-open` so it opens the browser automatically:
 npx remotion studio
 ```
 
-### If you are using another agent client with an in-app browser
+### If you are using another agent client with an in-app browser (including Antigravity)
 
-You can use the command above to let Studio open the browser, or run:
+Run Studio with `--no-open` and open the printed `localhost` URL using the built-in `browser` subagent (per `rules/04_browser_mcp_priority.md`):
 
 ```bash
 npx remotion studio --no-open

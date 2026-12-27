@@ -14,6 +14,7 @@ description: "Ultra-lean Skill Router. Lists every skill by name and one-line pu
 | Skill | Purpose |
 | :--- | :--- |
 | `autonomous-task-auditor` | Deconstructs implicit requirements, self-audits edge cases, and runs cumulative self-healing loops. |
+| `critical-idea-evaluator` | **Mandatory co-skill:** Audits ideas/plans via 180+ Cognitive Biases, First-Principles, and Red-Team Pre-Mortem. |
 | `superpowers-execution-harness` | Enforces strict TypeScript (`tsc`), build Exit Code 0, i18n key parity, Hermes memory, and 4-pillar QA. |
 | `bespoke-frontend-master` | Enforces Anti-AI-Slop UI (67 rules), semantic tokens, Tailwind v4/Next 15+, WCAG 2.2 AA, and 5-state UI. |
 | `create-design-md` | Generates root `PRODUCT.md` + `DESIGN.md` contracts and runs 14 surgical UI refurbishment playbooks. |
@@ -39,8 +40,9 @@ description: "Ultra-lean Skill Router. Lists every skill by name and one-line pu
 
 ## ⚡ Lean Execution Rules
 
-1. **Declare Active Skills:** Start non-trivial responses with:
-   `> 🛡️ **Devredeki Uzmanlıklar:** master-orchestrator + [loaded-skills]`
+1. **Declare Active Skills & Always Load `critical-idea-evaluator`:** Every time `master-orchestrator` is used, co-load `critical-idea-evaluator` (`~/.gemini/config/skills/critical-idea-evaluator/SKILL.md`) to audit assumptions, cognitive biases, and failure modes. Start non-trivial responses with:
+   `> 🛡️ **Devredeki Uzmanlıklar:** master-orchestrator + critical-idea-evaluator + autonomous-task-auditor + [loaded-skills]` (omit only where explicitly forbidden, e.g. `simple-issue-description` or `humanizer` embedded mode).
 2. **Pre-Flight Sniffing:** Inspect `package.json` / `tsconfig.json` / `git status` once to align Next.js (`>=15` async `params`), React (`19` `useActionState`), and Tailwind (`v4` `@theme` vs `v3`).
-3. **Fast-Track Anti-Evasion:** Fast-track (concise reply, no full audit card) applies **only** to <15-line single-file cosmetic/copy edits or direct Q&A—never to API, DB, Auth, Payments, async data, or state logic.
-4. **Tiered Context:** Prioritize current intent + live files on disk (`Tier 3`) over chat history. Never re-read unchanged files.
+3. **Plugin Coordination:** For live SEO audits use `starseo`; for modern web platform lookups use `modern-web-guidance` when enabled, while `rules/02_code_integrity_and_verification.md` (`declare module 'react'` over `as any`) and `rules/00_global_agent_protocol.md` take precedence.
+4. **Fast-Track Anti-Evasion:** Fast-track (concise reply, no full audit card) applies **only** to <15-line single-file purely cosmetic CSS/copy edits or direct Q&A—never to API, DB, Auth, Payments, async data, state logic, or layout/visibility/interaction CSS (`hidden`, `z-*`, `overflow-*`, `pointer-events-*`).
+5. **Tiered Context:** Prioritize current intent + live files on disk (`Tier 3`) over chat history. Never re-read unchanged files.

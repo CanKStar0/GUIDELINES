@@ -14,6 +14,7 @@ Google Antigravity (AGY) is an agentic AI coding environment equipped with auton
 - **`define_subagent` / `invoke_subagent`:** Launches background subagents (`Model: "inherit" | "flash_lite" | "flash" | "pro"`, `Workspace: "inherit" | "branch" | "share"`). Pass `"flash"` by default for `browser` subagents.
 - **`manage_subagents` / `send_message`:** Inspects (`list`), terminates (`kill` / `kill_all`), or messages active subagents.
 - **`swarm`:** Coordinates a shared-board team (`status`, `models`, `add`, `model`, `kill`, `title`). Only use when `/swarm` is invoked, a skill instructs it, or a swarm is already active.
+- **Delegation Invariants (SSOT: `rules/02_code_integrity_and_verification.md`):** Fresh subagents and `swarm` workers do not inherit conversation rules automatically. Every coding/verification brief must explicitly pass strict typing (`no as any`), the destructive command ban, and the remaining parent `attempts` budget (`attempts >= 3` halts). Always verify subagent file/command claims against live disk files and observed outputs (`BROWSER_HOST_FACTS` for browser tasks).
 - **`run_workflow`:** Runs a Python orchestration script (`agent`, `parallel`, `pipeline`, `phase`) for large fan-outs or staged pipelines.
 - **`ask_question`:** Prompts the user with structured single/multi-select clarifications before proceeding on ambiguous requirements.
 

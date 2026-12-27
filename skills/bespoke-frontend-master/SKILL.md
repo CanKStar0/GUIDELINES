@@ -119,11 +119,11 @@ Actual physical color values must exist solely within the global theme / token c
 - `surface-elevated`: Floating modals, popovers, menus
 - `border`: Structural dividers and borders
 - `border-subtle`: Secondary faint boundaries
-- `foreground`: Primary high-contrast text (or `text-primary` via `--color-text-primary` -> `text-text-primary`)
 - `muted-foreground` (or `muted` via `--color-muted` -> `text-muted`): Secondary metadata and captions (in Tailwind v4 `@theme`, `--color-muted` generates `text-muted`, whereas `--color-text-muted` generates `text-text-muted`—keep CSS variable names aligned with utility usage)
 - `primary`: Interactive brand accent (buttons, active states)
 - `primary-hover`: Hover state for primary actions
 - `primary-foreground`: Text rendered on primary accent
+- `accent`: Secondary interactive/highlight accent (when defined in `DESIGN.md`)
 - `destructive` / `danger`: Error states, danger alerts, destructive triggers
 - `warning`: Attention, pending, cautionary states
 - `success`: Completed, verified, positive states
@@ -148,10 +148,10 @@ To guarantee flawless execution, every component must strictly conform to these 
 ### C. Sizing & Spacing Mechanics
 - **Square Elements:** Use `size-*` as modern baseline (e.g., `size-4`, `size-8`, `size-10`).
 - **Standard Scale:** Stick to the standardized spacing scale (`4`, `8`, `12`, `16`, `24`, `32px`). Never use arbitrary pixel spacing classes like `p-[13px]` or `gap-[7px]` (arbitrary `min-h-[...]` / `env(...)` for CLS reservation or safe-area insets is permitted).
-- **Tailwind Version Awareness:** In Tailwind CSS v4, define tokens in CSS via `@theme` directives using OKLCH or semantic CSS variables (never inject obsolete v3 `tailwind.config.*` or `theme(...)` calls into v4 setups); in Tailwind v3, define tokens in `tailwind.config.*`.
+- **Tailwind Version Awareness:** In Tailwind CSS v4, define tokens in CSS via `@theme` directives using OKLCH or semantic CSS variables (never inject obsolete v3 `tailwind.config.*` or `theme(...)` calls into v4 setups). For runtime light/dark switching (`.dark` / `[data-theme="dark"]`), map CSS variables in `@theme inline { --color-surface: var(--surface); }` with `:root` / `.dark` overrides (static `@theme` values cannot be overridden at runtime). Note v4 defaults (`border` uses `currentColor` unless `border-border` is explicit; `ring` defaults to `1px`, so specify `ring-2`). In Tailwind v3, define tokens in `tailwind.config.*`.
 - **Next.js 15/16+ & React 19 Framework Contract:**
   - Always `await` dynamic App Router `params`, `searchParams`, `cookies()`, `headers()`, and `draftMode()` (`type PageProps = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };`).
-  - Note Next.js 15+ `fetch` defaults to `no-store` (explicitly opt-in with `revalidate` or `'use cache'`).
+  - Note Next.js 15+ `fetch` defaults to `no-store` (explicitly opt-in with `revalidate` or `'use cache'`). In Next.js 16+ (`cacheComponents: true`), `'use cache'` scopes must NOT read `cookies()`, `headers()`, or `searchParams` directly—pass them as arguments or wrap dynamic parts in `<Suspense>`.
   - In React 19, prefer `useActionState` (replacing deprecated `useFormState`), `useOptimistic`, and `ref` as a regular prop (no `forwardRef`). For new DOM attributes not yet in `@types/react`, use `declare module 'react'` augmentation instead of `as any`.
 
 ### D. Component Primitives First
@@ -162,11 +162,9 @@ To guarantee flawless execution, every component must strictly conform to these 
 
 # 5. ACCESSIBILITY CONTRACTS (WCAG 2.2 AA)
 
-1. **Accessible Names:** Every interactive control must have an accessible name. Icon-only buttons **must** have `aria-label` or `aria-labelledby`. Decorative icons **must** have `aria-hidden="true"`.
-2. **Keyboard Navigation & Visible Focus:** All interactive elements must be reachable via `Tab`. Never remove focus rings without providing an intentional, high-contrast replacement (`focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2`).
-3. **Modal Focus Traps:** `Escape` must dismiss modals, dropdowns, and overlays. Dialogs must trap focus while open and restore focus to the trigger upon closure.
-4. **Forms & Validation:** Every input must have an associated `<label>`. Errors must link via `aria-describedby`. Invalid fields must set `aria-invalid="true"`.
-5. **Touch Targets:** Minimum 44x44px for mobile devices (`min-h-11 min-w-11`), minimum 24x24px for compact desktop controls.
+Baseline `aria-label`, `focus-visible:ring-2`, 4.5:1/3:1 contrast, and 44×44px/24×24px touch-target rules live in [rules/03_seo_and_a11y_standards.md](../../rules/03_seo_and_a11y_standards.md). Additional component contracts:
+1. **Decorative Icons & Keyboard Modals:** Decorative icons **must** have `aria-hidden="true"`. `Escape` must dismiss modals, dropdowns, and overlays; dialogs must trap focus while open and restore focus to the trigger upon closure.
+2. **Forms & Validation:** Every input must have an associated `<label>`. Errors must link via `aria-describedby`. Invalid fields must set `aria-invalid="true"`.
 
 ---
 

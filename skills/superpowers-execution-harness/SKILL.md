@@ -9,68 +9,25 @@ This skill enforces high-discipline execution, eliminates shallow/hasty patching
 
 ---
 
-# HARD BANS — UNFORGIVABLE HARNESS & EXECUTION ANTI-PATTERNS
+# HARD BANS — EXECUTION & QUALITY GATES
 
-The following AI habits and execution shortcuts are **STRICTLY PROHIBITED**:
+> **SSOT Pointer:** Strict TypeScript (`no any`, `no @ts-ignore`/`@ts-nocheck`, `declare module 'react'` for new HTML attributes), 2-Stage Real Runtime Verification, `attempts >= 3` Cumulative Circuit Breaker, Expanded Destructive Command Ban, and Hermes Memory / 4-Tier Context rules are defined canonically in [rules/02_code_integrity_and_verification.md](../../rules/02_code_integrity_and_verification.md) and [rules/memory-management.md](../../rules/memory-management.md). Do not bypass them; this skill adds the execution & i18n gates below:
 
 ### 1. Mocking Everything / Code-Only Testing is BANNED
-- ❌ **Prohibited:** Writing unit tests that mock the database, mock the service, mock the fetch call, and assert trivialities like `expect(true).toBe(true)` — OR treating `tsc --noEmit` / `npm run build` as proof that the feature works at runtime.
-- 💣 **Failure Mode:** Code compiles and "unit tests" pass, while real users hit 500 errors, broken UI clicks, failed DB writes, hydration crashes, or unauthenticated leaks in production.
-- ✅ **Mandatory:** Test real behavior end-to-end: real HTTP requests against live endpoints + real DB persistence for backend, and Playwright E2E or live browser (`browser` subagent / `browsermcp`) interaction + reload persistence for UI.
+- ❌ **Prohibited:** Writing unit tests that mock the DB/service/fetch and assert trivialities, or treating `tsc --noEmit` / `npm run build` as runtime proof.
+- ✅ **Mandatory:** Test real behavior end-to-end (live HTTP + real DB for backend; Playwright or `browser` subagent/`browsermcp` + reload persistence for UI).
 
-### 2. Bypassing Type Errors with `@ts-ignore` or `any` is BANNED
-- ❌ **Prohibited:** Silencing TypeScript compiler errors by slapping `// @ts-ignore`, `// @ts-nocheck`, `// @ts-expect-error`, `/* eslint-disable */`, or casting `(data as any)` / `(data as unknown as SpecificType)` onto broken code.
-- 💣 **Failure Mode:** Destroys type safety guarantees across the codebase, resulting in catastrophic `TypeError: Cannot read properties of undefined` crashes in production.
-- ✅ **Mandatory:** Type errors must be fixed properly via correct generics, strict interface definitions, discrimination unions, or Zod parsing. For newly shipped standard HTML attributes not yet in `@types/react` (e.g., `popover="hint"`, `commandfor`), use `declare module 'react'` augmentation instead of `as any`.
+### 2. Blind File Overwrites (No Pre-Read) are BANNED
+- ❌ **Prohibited:** Rewriting an entire file from chat memory without reading the live file first.
+- ✅ **Mandatory:** Inspect the target file first and apply surgical edits.
 
-### 3. Blind File Overwrites (No Pre-Read) are BANNED
-- ❌ **Prohibited:** Rewriting an entire file from chat memory without inspecting the actual live file first.
-- 💣 **Failure Mode:** Silently wipes out sibling utility functions, imports, comments, and recent edits made in other branches (fatal regression).
-- ✅ **Mandatory:** Always inspect the target file context first, and execute surgical modifications rather than blind whole-file clobbering.
-
-### 4. Claiming Completion Without Verification is BANNED
-- ❌ **Prohibited:** Telling the user *"I have fixed the issue and everything works"* without actually executing the verification build command.
-- 💣 **Failure Mode:** Hallucinated confidence. Broken imports and syntax errors remain unresolved until the user tries to run the project.
-- ✅ **Mandatory:** Run `npm run build` or `npx tsc --noEmit` (or corresponding project verification command) and verify success before claiming completion.
-
-### 5. Partial Multi-Language Updates are BANNED
-- ❌ **Prohibited:** Adding a new button or label to `en.json` while leaving `tr.json`, `nl.json`, or other locale dictionaries out of sync.
-- 💣 **Failure Mode:** The application throws missing key runtime warnings or displays ugly raw variable identifiers (`SETTINGS_NAV_HEADER`) in foreign locales.
-- ✅ **Mandatory:** All active locale translation files must be updated simultaneously with 100% key parity.
+### 3. Partial Multi-Language Updates are BANNED
+- ❌ **Prohibited:** Adding keys to `en.json` while leaving `tr.json`, `nl.json`, or other locale dictionaries out of sync.
+- ✅ **Mandatory:** Update all active locale files simultaneously with 100% key parity.
 
 ---
 
-# THE 6 GOLDEN EXECUTION PILLARS
-
-1. **Zero Guesswork & Live Code as SSOT:**
-   - Never assume file paths, exports, or database columns exist without empirical verification. Always verify live files on disk before making edits.
-2. **Terminal Discipline & Zero Waste:**
-   - The shell (`run_command`) is reserved for package installation, compilation/testing (`npm run build`, `tsc --noEmit`, `test`), and targeted repo checks (`git status`, `git ls-files`). Aimless exploratory loops or raw file dumping (`cat`, `Get-Content`) are strictly forbidden.
-3. **In-Session Read Cache:**
-   - If a file has already been read in this conversation session, reuse working memory; never read the same file repeatedly.
-4. **Root-Cause Remediation (Anti-Regression):**
-   - Superficial patches are banned. Resolve null pointer risks, CSS overflow bounds, and API failure modes at the architectural root.
-5. **2-Stage Verification Gate & Circuit Breaker (SSOT: `rules/02_code_integrity_and_verification.md`):**
-   - **Stage 1 (Static):** `npm run build` / `npx tsc --noEmit` Exit Code 0 (necessary, never sufficient).
-   - **Stage 2 (Real Runtime & E2E):** Verify the *changed* flow (happy path + negative `400/401/403/422` paths) via live browser/Playwright, real HTTP+DB, or CLI execution with fixture cleanup. Report `UNVERIFIED` **only** with concrete blocker command/output evidence.
-   - **Cumulative Circuit Breaker (`attempts >= 3`):** Every failed build/test run (including subagent/swarm retries) increments the task-wide counter; halt at 3.
-6. **Expanded Destructive Command Ban:** Follow the full POSIX/PowerShell/Git/SQL/package ban in `rules/02_code_integrity_and_verification.md`. Never clobber unread files via `write_file` or shell redirection.
-
----
-
-# HERMES ERROR LEARNING MEMORY & SMART CONTEXT
-
-- **4-Step Error Learning Cycle:**
-  1. *Symptom:* Concrete error message or runtime stack trace.
-  2. *Root Cause:* Underlying architectural or logic failure.
-  3. *Permanent Fix:* Side-effect-free remediation.
-  4. *Memory Record:* One-sentence actionable lesson logged to `.agent/memory.json` (only if `.agent/` is in `.gitignore`; otherwise `<appDataDir>\brain\<conversation-id>/scratch/memory.json`, max 10 rules).
-- **Smart Context Window:**
-  - Never ingest 50 turns of stale transcripts; rely only on the immediate intent (last 1–2 turns) and live disk code.
-
----
-
-# THE 4 VISUAL & INTERACTIVE QA PILLARS
+# THE 4 VISUAL & INTERACTIVE QA PILLARS + ROOT-CAUSE CLUSTERING
 
 1. **Pillar 1: Layout & CSS Integrity:** Zero horizontal scroll (`overflow-x`), WCAG AA contrast, consistent border-radius tokens.
 2. **Pillar 2: DOM & Content Integrity:** Zero blank screens, meaningful and contextual Empty States on null data.

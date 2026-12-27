@@ -26,7 +26,7 @@ The following patterns are **STRICTLY PROHIBITED** across all backend and API co
 ### 3. Blind Catch-All Error Swallowing is BANNED
 - ❌ **Prohibited:** Writing empty or unclassified try/catch blocks (e.g., `catch (e) { return res.json({ error: "Something went wrong" }) }`).
 - 💣 **Failure Mode:** Hides database outages, syntax bugs, and network partition failures. Debugging becomes impossible in production.
-- ✅ **Mandatory:** Log structured error details server-side (`console.error` with error type, stack, and context) and return a standardized error envelope (or RFC 9457 `application/problem+json`) to the client without leaking internal infrastructure details.
+- ✅ **Mandatory:** Log structured error details server-side (`console.error` with error type, stack, and context) and return the standardized JSON error envelope defined below (never leak internal infrastructure details; if a project explicitly adopts RFC 9457 `application/problem+json`, apply it uniformly instead of mixing formats).
 
 ### 4. Naked Runtime `process.env` Access is BANNED
 - ❌ **Prohibited:** Accessing raw environment variables directly throughout business logic (e.g., `const key = process.env.STRIPE_SECRET_KEY`).
@@ -84,17 +84,17 @@ In Next.js 15+ Route Handlers, always await dynamic route `params`, `cookies()`,
 ```typescript
 import { z } from "zod";
 
-export const CreateOrderSchema = z.object({
+export const CreateOrderSchema = z.strictObject({
   // Supports UUIDv4/v7 (Zod v4 z.uuid()), ULID, or Nanoid depending on entity ID format
   productId: z.string().min(10).max(64),
   quantity: z.number().int().min(1).max(100),
   currency: z.enum(["USD", "EUR", "TRY"]),
-  shippingAddress: z.object({
+  shippingAddress: z.strictObject({
     street: z.string().min(5).max(200),
     city: z.string().min(2).max(50),
     postalCode: z.string().regex(/^\d{5}$/, "Invalid postal code")
   })
-}).strict(); // Strip and reject any undeclared fields
+}); // Rejects any undeclared fields (Zod v4 z.strictObject)
 
 export type CreateOrderDTO = z.infer<typeof CreateOrderSchema>;
 ```
@@ -118,7 +118,10 @@ export async function handleIdempotentMutation<T>(key: string, fn: () => Promise
 
   // Unique lock token prevents releasing another worker's lock after TTL expiry
   const lockToken = crypto.randomUUID();
-  // Note: @upstash/redis uses redis.set(k, lockToken, { ex: 30, nx: true })
+  // @upstash/redis syntax:
+  //   const acquiredLock = await redis.set(`idempotency:lock:${key}`, lockToken, { ex: 30, nx: true });
+  //   await redis.eval(RELEASE_LOCK_LUA, [`idempotency:lock:${key}`], [lockToken]);
+  // ioredis syntax shown below:
   const acquiredLock = await redis.set(`idempotency:lock:${key}`, lockToken, "EX", 30, "NX");
   if (!acquiredLock) {
     throw new ConflictError("Concurrent operation in progress for this idempotency key.");
@@ -139,12 +142,13 @@ No outgoing network request may hang indefinitely:
 ```typescript
 export async function fetchWithTimeout(url: string, options: RequestInit = {}, timeoutMs = 8000) {
   try {
-    const signal = options.signal ?? AbortSignal.timeout(timeoutMs);
+    const timeoutSignal = AbortSignal.timeout(timeoutMs);
+    const signal = options.signal ? AbortSignal.any([options.signal, timeoutSignal]) : timeoutSignal;
     const response = await fetch(url, { ...options, signal });
     return response;
   } catch (err: unknown) {
-    if (err instanceof Error && (err.name === "TimeoutError" || err.name === "AbortError")) {
-      throw new Error(`External service timed out (${timeoutMs}ms limit exceeded).`);
+    if ((err instanceof DOMException || err instanceof Error) && (err.name === "TimeoutError" || err.name === "AbortError")) {
+      throw new Error(`External service timed out or aborted (${timeoutMs}ms limit).`);
     }
     throw err;
   }
@@ -152,16 +156,28 @@ export async function fetchWithTimeout(url: string, options: RequestInit = {}, t
 ```
 
 ### 4. Quota & Token Budget Guard
-Protect against runaway LLM or external API costs (check/reserve atomically, set monthly TTL, and roll back on rejection):
+Protect against runaway LLM or external API costs (check, increment, and set monthly TTL atomically in one Lua script so crashes never leave immortal keys):
 ```typescript
+const RESERVE_BUDGET_LUA = `
+  local current = redis.call("incrby", KEYS[1], tonumber(ARGV[1]))
+  if redis.call("ttl", KEYS[1]) < 0 then
+    redis.call("expire", KEYS[1], tonumber(ARGV[2]))
+  end
+  if current > tonumber(ARGV[3]) then
+    redis.call("decrby", KEYS[1], tonumber(ARGV[1]))
+    return -1
+  end
+  return current
+`;
+
 export async function enforceTokenBudget(orgId: string, estimatedTokens: number) {
   const usageKey = `usage:${orgId}:${currentMonth()}`;
   const monthlyLimit = await getOrgMonthlyTokenLimit(orgId);
-  const currentUsage = await redis.incrby(usageKey, estimatedTokens);
-  await redis.expire(usageKey, 60 * 60 * 24 * 35); // 35-day auto-cleanup
+  const ttlSeconds = 60 * 60 * 24 * 35; // 35-day auto-cleanup
+  // For @upstash/redis use: redis.eval(RESERVE_BUDGET_LUA, [usageKey], [estimatedTokens, ttlSeconds, monthlyLimit])
+  const result = Number(await redis.eval(RESERVE_BUDGET_LUA, 1, usageKey, estimatedTokens, ttlSeconds, monthlyLimit));
 
-  if (currentUsage > monthlyLimit) {
-    await redis.decrby(usageKey, estimatedTokens); // Roll back rejected request
+  if (result < 0) {
     throw new QuotaExceededError("Monthly token budget exhausted. Please upgrade your plan.");
   }
 }

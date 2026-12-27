@@ -20,6 +20,6 @@ Girdiler (Inputs)
 İş Akışı (Workflow)
 -------------------
 1. Projenin package.json, veritabanı şemaları, UI framework'ü ve mimarisini tara.
-2. Hangi merkezi skill'lerin (`master-orchestrator`, `autonomous-task-auditor`, `superpowers-execution-harness`, `bespoke-frontend-master`, `create-design-md`, `resilient-backend-architect`, `modern-data-engineer`, `ecommerce-payments-engine`, `fullstack-security-auditor`, `seo-growth-architect`, `image-generation-studio`, `antigravity-guide`, `simple-issue-description`, `humanizer`) ve ilgili `rules/` kurallarının bu proje için geçerli olduğunu belirle.
+2. Hangi merkezi skill'lerin (`master-orchestrator`, `autonomous-task-auditor`, `superpowers-execution-harness`, `bespoke-frontend-master`, `create-design-md`, `resilient-backend-architect`, `modern-data-engineer`, `ecommerce-payments-engine`, `fullstack-security-auditor`, `seo-growth-architect`, `saas-growth-marketing`, `freelance-b2b-outbound`, `tr-marketplace-sales`, `b2b-data-productization`, `image-generation-studio`, `social-media-engine`, `remotion-shorts-skill`, `remotion-best-practices`, `motion-craft`, `antigravity-guide`, `simple-issue-description`, `humanizer`) ve ilgili `rules/` kurallarının bu proje için geçerli olduğunu belirle.
 3. Proje köküne tek bir `AGENTS.md` dosyası oluştur/güncelle.
 4. Bu `AGENTS.md` dosyası içinde projenin stack'ini, mimarisini ve merkezi `GUIDELINES/rules/` + `GUIDELINES/skills/` bağlantılarını tanımla.

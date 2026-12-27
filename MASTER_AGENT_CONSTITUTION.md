@@ -31,11 +31,16 @@ Bu projede veya DCM çatısı altındaki herhangi bir projede işlem yaparken a�
 | **🛒 E-Commerce & Payments** | Integer Cent Hesabı, Stripe / İyzico 3D Secure, State Machine, Stok Kilidi | [skills/ecommerce-payments-engine/SKILL.md](skills/ecommerce-payments-engine/SKILL.md) |
 | **🛡️ Fullstack Security Auditor** | OWASP Top 10, CSRF, XSS Sanitization, Argon2id/Auth.js v5, Security Headers | [skills/fullstack-security-auditor/SKILL.md](skills/fullstack-security-auditor/SKILL.md) |
 | **🔍 SEO & Growth Architect** | Teknik SEO, JSON-LD Schema, Core Web Vitals, CRO, GA4 DataLayer | [skills/seo-growth-architect/SKILL.md](skills/seo-growth-architect/SKILL.md) |
+| **📈 SaaS Growth Marketing** | Konumlandırma, Dönüşüm Metinleri, CRO, pSEO, Ücretsiz Araç & Dizin Stratejisi | [skills/saas-growth-marketing/SKILL.md](skills/saas-growth-marketing/SKILL.md) |
+| **🎯 Freelance & B2B Outbound** | 4-Dal Müşteri Bulma, Soğuk E-posta/WhatsApp/R10 Yanıtları ve Teklif/İtiraz | [skills/freelance-b2b-outbound/SKILL.md](skills/freelance-b2b-outbound/SKILL.md) |
+| **🇹🇷 TR Marketplace Sales** | R10.net Ticari Konu & Bionluk 3'lü Paket İlan ve 60s İlk Yanıt Motoru | [skills/tr-marketplace-sales/SKILL.md](skills/tr-marketplace-sales/SKILL.md) |
+| **📦 B2B Data Productization** | Ham CSV/Kazınmış B2B Listeleri Temizleme, Tekilleştirme, ICP Puanlama | [skills/b2b-data-productization/SKILL.md](skills/b2b-data-productization/SKILL.md) |
 | **🚀 Superpowers Harness & Memory**| Sıfır Tahmin, Hermes Hata Belleği, i18n Eşitliği, 4 Sütun QA, Build Kapısı | [skills/superpowers-execution-harness/SKILL.md](skills/superpowers-execution-harness/SKILL.md) |
 | **📸 Image Generation Studio** | Sıfır Metin, 8K Stüdyo Işığı, Ürün Render, Profesyonel Promptlama | [skills/image-generation-studio/SKILL.md](skills/image-generation-studio/SKILL.md) |
 | **📱 Social Media Engine** | Çoklu Proje Sosyal Medya Motoru, 3'lü Karusel, Tam Makale GZT Animasyon | [skills/social-media-engine/SKILL.md](skills/social-media-engine/SKILL.md) |
 | **🎬 Remotion Shorts Skill** | JSON Tabanlı 1080x1920 Kinetik Video, Safe-Zone & Ses Efekti Motoru | [skills/remotion-shorts-skill/SKILL.md](skills/remotion-shorts-skill/SKILL.md) |
 | **🎞️ Remotion Best Practices** | Remotion React Video Kompozisyon, Altyazı ve Render Standartları | [skills/remotion-best-practices/SKILL.md](skills/remotion-best-practices/SKILL.md) |
+| **🌊 Motion Craft** | 3-Katman Video/UI Koreografi, 1/3 Sınırı, Beat-Sync ve 10 GPU-Safe Kural | [skills/motion-craft/SKILL.md](skills/motion-craft/SKILL.md) |
 | **🚀 Antigravity Guide** | Subagent Dağıtımı, Background Scheduling, Artifacts, Kural Hiyerarşisi | [skills/antigravity-guide/SKILL.md](skills/antigravity-guide/SKILL.md) |
 | **📝 Simple Issue Description** | Hata Raporu, PR veya Özellik Talebini Sade Davranış Odaklı Issue'ya Çevirme | [skills/simple-issue-description/SKILL.md](skills/simple-issue-description/SKILL.md) |
 | **✍️ Humanizer** | Yapay Zeka Yazım Kalıplarını (26 AI Tell) Temizleyip Doğal İnsan Diline Çevirme | [skills/humanizer/SKILL.md](skills/humanizer/SKILL.md) |

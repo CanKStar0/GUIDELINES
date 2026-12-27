@@ -38,11 +38,11 @@ Her sahne veya UI bileşeni üç katman ve net rollerle kurulur:
 
 ---
 
-## 3. Web UI İçin 10 Kalite Barajı (`Haber Web` / Frontend Denetimi)
+## 3. Web UI İçin 10 Kalite Barajı (Frontend Denetimi)
 
 1. **Gerekçesiz Animasyon Yok:** Sadece durum değişimi, mekansal süreklilik veya geri bildirim için animasyon koy.
 2. **Sıklık Kuralı:** Klavye kısayolları, komut paleti, günde `100+` kez açılan menülerde animasyon **sıfır** (anında açılır).
-3. **300ms Altı UI:** Modal/drawer/toast hariç arayüz geçişleri `< 300ms` kalır (tooltip `80–120ms`, buton `120–180ms`, kart `200–350ms`).
+3. **200ms Mikro-Etkileşim / < 300ms Geçiş Sınırı:** Buton, tooltip, toggle gibi mikro-etkileşimler `<= 200ms` (tooltip `80–120ms`, buton `120–180ms`, `rules/01` ve `create-design-md` ile uyumlu); büyük kart/panel ve modal/drawer/toast geçişleri `< 300ms` kalır (`200–280ms`).
 4. **Doğru Easing:** UI girişinde `ease-out` veya özel `cubic-bezier`; `ease-in` kullanmak arayüzü ağırlaştırır (blok sebebidir).
 5. **Origin Doğruluğu:** Popover, dropdown ve tooltip merkezden değil tetikleyiciden (`transform-origin`) açılır.
 6. **Kesilebilirlik (`Interruptible`):** Hızlı tekrarlanan toast/toggle animasyonlarında `keyframes` yerine mevcut durumdan dönebilen `transition` veya `spring` kullan.

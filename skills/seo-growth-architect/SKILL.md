@@ -85,7 +85,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 ```
 
 ### C. Yapılandırılmış Veri (Schema.org JSON-LD)
-Arama motorları ve LLM'lerin varlık ilişkilerini (entity graph) kurabilmesi için temiz JSON-LD:
+Arama motorları ve LLM'lerin varlık ilişkilerini (entity graph) kurabilmesi için temiz JSON-LD (Next.js App Router'da `<script type="application/ld+json">` içinde `JSON.stringify(jsonLd).replace(/</g, "\\u003c")` ile XSS/script-kırma kaçışı uygula):
 
 ```json
 {
