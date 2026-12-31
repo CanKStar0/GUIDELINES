@@ -33,14 +33,15 @@ Bu durum genelde müşterinin aradığı parçayı bulamadan rakipten fiyat alma
 
 Hazırda [somut varlık/örnek—örn. 173 marka ve 21.500+ araçlık eşleşmiş veri setimiz] mevcut.
 
-İsterseniz incelemeniz için [ücretsiz 50 araçlık örnek Excel / ücretsiz 100 istek API anahtarı / canlı demo linki] paylaşayım mı?
+İlgili alanda müşterilerden size de bu yönde talep geliyor mu?
 
 [Adınız]
+*(Not: İlk temasta demo/örnek dayatma; ilgi belirtirse veya +48 saat takipte 50 satırlık örnek dosyayı/demo linkini gönder.)*
 ```
 
 ---
 
-## 2. WhatsApp Mikro-Takip Şablonları (≤40 kelime)
+## 2. WhatsApp Mikro-Takip Şablonları (≤35 kelime)
 
 ### A. Mail Sonrası +48 Saat Takip (Warm)
 ```text
@@ -82,7 +83,7 @@ Başlamadan önce [örnek veri/demo] paylaşabilirim, detayları netleştirelim 
 ## 4. Follow-Up SLA & Rules
 - **Hot (`+24h`):** Reply/callback promised → nudge next business day on the same channel.
 - **Warm (`+48h`):** Unanswered email with verified WhatsApp → 1 short WA message referencing the email.
-- **Cold (`3–4` business days):** Max 3–4 emails total. Add a new value or angle in each follow-up (never `"just bumping this"`).
+- **Cold (`3-Touch Cadence`):** `Touch 1 (Email) → +48h WhatsApp/Follow-Up → +6d Break-up` (3 touches total). Add a new value or angle in each follow-up (never `"just bumping this"`).
 - **Breakup email:** Polite, zero-guilt close (`"Assuming this isn't a priority right now—feel free to reach out if [problem] comes back up."`).
 
 ---

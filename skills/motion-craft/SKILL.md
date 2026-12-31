@@ -5,7 +5,7 @@ description: Distilled UI & video motion design rules combining 3-layer depth (P
 
 # 🎬 Motion Craft (Video & UI Koreografi Sistemi)
 
-> **Kaynaklar:** `LottieFiles/motion-design-skill`, `iart-ai/motion-design-skills` (`shot-composition`, `beat-sync-editing`) ve `emilkowalski/skills` (`choreograph`, `review-animations`) içinden yalnızca üretime doğrudan değer katan kurallar damıtılmıştır.
+> **Kaynaklar & Kapsam Hiyerarşisi:** `LottieFiles/motion-design-skill`, `iart-ai/motion-design-skills` (`shot-composition`, `beat-sync-editing`) ve `emilkowalski/skills` (`choreograph`, `review-animations`) kuralları damıtılmıştır. **Öncelik:** Web UI animasyonlarında `bespoke-frontend-master` + bu skill (`<= 200ms`, sıfır bounce, sıfır `scale(0)`) geçerlidir; Remotion React kompozisyonlarında `remotion-best-practices` (UI kartlarında `scale(0)` yerine `scale(0.92–0.97)` tercih edilir); çok sahneli HyperFrames filmlerinde `hyperframes-motion-doctrine` üst kural olarak geçerlidir.
 
 ---
 

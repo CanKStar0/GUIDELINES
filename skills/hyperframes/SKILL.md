@@ -65,8 +65,8 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 | --- | --- |
 | A video to copy or remake | [hyperframes-reverse-any-video](../hyperframes-reverse-any-video/SKILL.md) |
 | An episode in a proven style | [hyperframes-style-sampling](../hyperframes-style-sampling/SKILL.md) |
-| Multi-scene motion & seam continuity | [hyperframes-motion-doctrine](../hyperframes-motion-doctrine/SKILL.md) + [hyperframes-seam-craft](../hyperframes-seam-craft/SKILL.md) |
-| Captions overlay doctrine | [hyperframes-captions-overlay](../hyperframes-captions-overlay/SKILL.md) |
+| Multi-scene motion & seam continuity | [hyperframes-motion-doctrine](../hyperframes-motion-doctrine/SKILL.md) + [hyperframes-seam-craft](../hyperframes-seam-craft/SKILL.md) *(supersedes generic `references/motion.md` seam/ease defaults, e.g., bans `elastic.out`)* |
+| Captions overlay doctrine | [hyperframes-captions-overlay](../hyperframes-captions-overlay/SKILL.md) *(applies on top of `references/captions.md`)* |
 | Another film's style on a new topic | `references/look.md` |
 | Launch, promo, feature | `references/types/launch.md` |
 | Explainer, tutorial | `references/types/explainer.md` |

@@ -43,20 +43,20 @@ Distilled rules for finding qualified clients, writing high-reply multi-channel 
 - **Stop all channels immediately** when a prospect replies.
 
 ### Writing Rules (Peer, Not Vendor)
-- **Ruthlessly short:** Aim for **≤80 words** for cold email, **≤40 words** for WhatsApp/PM. Every sentence must earn its place.
+- **Ruthlessly short:** Aim for **≤80 words** (`50–80`) for cold email, **≤35 words** for WhatsApp/PM (max 3 lines). Every sentence must earn its place.
 - **Lead with their world:** `"You/your"` must dominate over `"I/we"`. Never open with who you are or `"I hope this email finds you well"`.
 - **Signal-linked personalization:** If you delete the personalized first line and the email still makes sense, the personalization failed. Connect the observation directly to the problem.
 - **Structure:** `Observation → Problem → Proof → Low-Friction Ask`.
-- **Zero-friction CTA (match the channel & asset):**
-  - If you have a **concrete lead magnet** (sample Excel/dataset, free API sandbox key, live demo URL), offer to send *that* directly instead of a generic meeting or Loom.
-  - For international SaaS/B2B without a ready sample, use interest-based CTAs (`"Worth exploring?"`, `"Open to a 2-minute breakdown?"`).
+- **Zero-friction CTA (Touch 1 vs Follow-Up):**
+  - On **Touch 1**, always use a **low-friction, interest-based question** (`"Worth exploring?"`, `"Müşterilerden bu yönde talep geliyor mu?"`)—never pitch `"demo atayım mı"` or ask for a meeting.
+  - Once they show interest (or in **Touch 2**), deliver your concrete lead magnet (sample Excel/dataset, free API sandbox key, or live demo URL).
 
 ### Channel Escalation & Temperature SLAs
 | Lead Temperature | Trigger / Signal | Follow-Up SLA & Action |
 |---|---|---|
 | **Hot** | Replied, asked price, or promised callback (*"yarın dönerim"*) | Follow up within **+24h** (or on the exact promised day) on the active channel. |
 | **Warm** | Unanswered email + verified WhatsApp number available | Escalate to **WhatsApp after +48h** with a 2-sentence reference to the email. |
-| **Cold** | Email-only, no reply | Wait **3–4 business days** between touches (max 3–4 total), adding a new angle/value each time. |
+| **Cold** | Email-only, no reply | Follow the 3-touch cadence (`Touch 1 → +48h WhatsApp/Follow-Up → +6d Break-up`), adding a new angle/value each time. |
 
 ### Freelance Platform Rules (Demand-Signal: R10 / Bionluk / Boards)
 - **Strict signal filter:** Skip low-budget/spam posts (e.g., fake reviews, micro-tasks). Target real software, scraping, automation, and data jobs posted today.
