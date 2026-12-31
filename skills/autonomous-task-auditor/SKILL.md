@@ -97,6 +97,7 @@ Conclude completed tasks with a concise audit summary (this is an agent status r
 * 🛡️ **Security & Resilience:** Strict validation, rate limiting, timeout budgets, and sanitized error masking.
 * 🎨 **UI/UX & States:** Conforms to project design tokens and applicable component states.
 * 🔧 **Autonomous Fixes:** [List of issues automatically identified and resolved during self-audit].
+* 🔁 **Attempts Used:** `[X/3]` cumulative failed build/test attempts (never reset across turns).
 * 🔨 **Static Build/Types:** `[command run]` ➔ `[observed exit code / summary line from tool output]`.
 * 🧪 **Real Runtime / E2E:** `[Playwright / browser / live HTTP + DB test result]` ➔ `[observed pass/fail evidence, or explicitly UNVERIFIED if server/browser could not run]`.
 ```

@@ -79,13 +79,15 @@ def synth_sfx(total_sec, sfx_events, sr=48000):
     return buf
 
 def tts_line_to_mp3(text, out_mp3, voice="tr-TR-AhmetNeural", rate="+10%"):
-    subprocess.run([
+    res = subprocess.run([
         "python", "-m", "edge_tts",
         "--voice", voice,
         f"--rate={rate}",
         "--text", text,
         "--write-media", out_mp3
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    ], capture_output=True, text=True, timeout=60)
+    if res.returncode != 0:
+        raise RuntimeError(f"edge_tts failed ({res.returncode}): {res.stderr.strip()}")
 
 def build_audio_track(meta, tmpdir, out_wav, voice_override=None, tts_voice="tr-TR-AhmetNeural", tts_rate="+10%"):
     sr = 48000
@@ -166,16 +168,14 @@ def build_audio_track(meta, tmpdir, out_wav, voice_override=None, tts_voice="tr-
         wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(sr)
         wf.writeframes(stereo)
 
-    # Studio mastering (-14 LUFS) with safe fallback for minimal ffmpeg builds
-    try:
-        subprocess.run([
-            "ffmpeg", "-y", "-v", "error", "-i", raw_mix,
-            "-af", "highpass=f=75,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=100:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7",
-            "-ar", str(sr), "-ac", "2", "-c:a", "pcm_s16le", out_wav
-        ], check=True)
-    except subprocess.CalledProcessError:
-        import shutil
-        shutil.copyfile(raw_mix, out_wav)
+    # Studio mastering (-14 LUFS) — fail loudly instead of silently copying unmastered audio
+    res = subprocess.run([
+        "ffmpeg", "-y", "-v", "error", "-i", raw_mix,
+        "-af", "highpass=f=75,acompressor=threshold=-20dB:ratio=2.5:attack=10:release=100:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=7",
+        "-ar", str(sr), "-ac", "2", "-c:a", "pcm_s16le", out_wav
+    ], capture_output=True, text=True, timeout=120)
+    if res.returncode != 0:
+        raise RuntimeError(f"FFmpeg audio mastering failed ({res.returncode}): {res.stderr.strip()}")
 
 def launch_browser(p):
     for ch in ("msedge", "chrome", None):
