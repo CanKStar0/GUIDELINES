@@ -32,87 +32,11 @@ Herhangi bir araca (OpenSEO, Semrush, Ahrefs, Search Console) bağımlı olmadan
 
 # 🏛️ 1. TEKNİK SEO, SCHEMA & METADATA STANDARTLARI
 
-### A. Dinamik `sitemap.xml` & `robots.txt`
-```text
-User-agent: *
-Allow: /
-Disallow: /api/
-Disallow: /admin/
-Disallow: /checkout/
-Disallow: /*?*sort=
+> 📖 **Kod Şablonları (`app/robots.ts`, `app/sitemap.ts`, Next.js 15+ `generateMetadata`, JSON-LD, GA4):** Uygulama öncesi [references/seo-patterns.md](./references/seo-patterns.md) dosyasını oku.
 
-Sitemap: https://www.example.com/sitemap.xml
-```
-
-### B. Modern Next.js 15+ Metadata & Hreflang Şablonu
-
-```typescript
-import type { Metadata } from "next";
-
-// Statik Sayfa Örneği
-export const metadata: Metadata = {
-  title: "AI Finance Terminal | Gerçek Zamanlı Piyasa Analizi",
-  description: "Finansal piyasaları derinlemesine analiz edin, veriye dayalı kararlar alın.",
-  alternates: {
-    canonical: "https://www.example.com/products/ai-terminal",
-    languages: {
-      en: "https://www.example.com/en/products/ai-terminal",
-      tr: "https://www.example.com/tr/products/ai-terminal",
-      "x-default": "https://www.example.com/en/products/ai-terminal",
-    },
-  },
-  openGraph: {
-    type: "website",
-    title: "AI Finance Terminal | Gerçek Zamanlı Piyasa Analizi",
-    description: "Finansal piyasaları derinlemesine analiz edin.",
-    images: [{ url: "https://www.example.com/assets/og-cover.jpg", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
-};
-
-// Dinamik Rotalar (Next.js 15+ App Router: params asenkron Promise'dir)
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
-  return {
-    title: `${slug.toUpperCase()} | Piyasa Analizi`,
-    alternates: {
-      canonical: `https://www.example.com/products/${slug}`,
-    },
-  };
-}
-```
-
-### C. Yapılandırılmış Veri (Schema.org JSON-LD)
-Arama motorları ve LLM'lerin varlık ilişkilerini (entity graph) kurabilmesi için temiz JSON-LD (Next.js App Router'da `<script type="application/ld+json">` içinde `JSON.stringify(jsonLd).replace(/</g, "\\u003c")` ile XSS/script-kırma kaçışı uygula):
-
-```json
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": "https://www.example.com/#organization",
-      "name": "DCM Development",
-      "url": "https://www.example.com",
-      "logo": "https://www.example.com/assets/logo.png"
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://www.example.com/#website",
-      "url": "https://www.example.com",
-      "name": "DCM Development",
-      "publisher": { "@id": "https://www.example.com/#organization" },
-      "potentialAction": {
-        "@type": "SearchAction",
-        "target": "https://www.example.com/search?q={search_term_string}",
-        "query-input": "required name=search_term_string"
-      }
-    }
-  ]
-}
-```
+- **Dinamik `sitemap.xml` & `robots.txt`:** Next.js App Router'da `MetadataRoute.Robots` (`app/robots.ts`) ve `MetadataRoute.Sitemap` (`app/sitemap.ts`) kullan; `/api/`, `/admin/`, `/checkout/` ve `/*?*sort=` yollarını kapat, `/_next/` veya statik varlıkları açık bırak.
+- **Metadata & Hreflang:** `generateMetadata` içinde Next.js 15+ asenkron `params` (`await params`) kullan; `alternates.canonical`, karşılıklı `languages` (`en`, `tr`, `x-default`), `openGraph` (`1200x630`) ve `twitter` kartlarını sunucuda üret.
+- **JSON-LD Entity Graph:** `Organization`, `WebSite` (`SearchAction`), `Product`/`FAQPage` şemalarını `@id` ile bağla; App Router `<script type="application/ld+json">` içinde `JSON.stringify(jsonLd).replace(/</g, "\\u003c")` ile XSS/script-kırma kaçışı uygula.
 
 ---
 
@@ -133,22 +57,6 @@ Canlı anahtar kelime/rakip/yerel SEO araştırmaları için `starseo` eklentisi
 
 # ⚡ 4. CORE WEB VITALS & GA4 DATALAYER
 
-- **LCP (< 2.5s):** Hero görselinde Next.js 16+ `preload={true}` (Next.js 15'te `priority={true}`) ve WebP/AVIF formatı.
+- **LCP (< 2.5s):** Hero görselinde Next.js 16+ `preload={true}` (Next.js 15'te `priority={true}`) veya ham `<img>` ise `fetchPriority="high"` + WebP/AVIF formatı.
 - **CLS (< 0.1):** Dinamik banner/reklam alanlarında önceden ayrılmış yükseklik (`min-h-[...]`) tanımlama.
-- **INP (< 200ms):** Ana iş parçacığını kilitleyen senkron JS döngülerinden kaçınma.
-
-### Standartlaştırılmış GA4 / GTM DataLayer Akışı:
-```typescript
-declare global {
-  interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
-  }
-}
-
-export function trackDataLayerEvent(event: string, payload: Record<string, unknown>) {
-  if (typeof window !== "undefined") {
-    window.dataLayer = window.dataLayer ?? [];
-    window.dataLayer.push({ event, ...payload, timestamp: Date.now() });
-  }
-}
-```
+- **INP (< 200ms):** Ana iş parçacığını kilitleyen senkron JS döngülerinden kaçınma; `trackDataLayerEvent` ile tipli GA4 DataLayer akışı (şablon: [references/seo-patterns.md](./references/seo-patterns.md)).
