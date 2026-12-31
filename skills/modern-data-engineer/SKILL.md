@@ -110,13 +110,16 @@ await db.transaction(async (tx) => {
     throw new Error("Insufficient stock available.");
   }
 
-  // 2. Atomically reserve stock and insert order record (consistent with ecommerce-payments-engine)
-  await tx.update(products).set({ reservedStock: product.reservedStock + quantity }).where(eq(products.id, productId));
+  // 2. Atomically reserve stock and insert order record (enforce DB CHECK: reserved_stock <= stock)
+  await tx
+    .update(products)
+    .set({ reservedStock: sql`${products.reservedStock} + ${quantity}` })
+    .where(and(eq(products.id, productId), sql`${products.reservedStock} + ${quantity} <= ${products.stock}`));
   await tx.insert(orders).values({ userId, totalCents, status: "pending_payment" });
 });
 ```
 
 ### 4. Indexing & Query Optimization
-- **Zero N+1 Queries:** Executing queries inside iteration loops is strictly prohibited. Use Drizzle relational queries (`with: { relation: true }`) or SQL `JOIN / WHERE IN`.
+- **Zero N+1 Queries:** Executing queries inside iteration loops is strictly prohibited. Use Drizzle relational queries (`with: { relation: true }` in Drizzle v1 or `defineRelations` in Drizzle v2) or SQL `JOIN / WHERE IN`.
 - **Composite Indexes:** Filter and sorting columns must be bound into single composite B-Tree indexes matching query patterns.
 - **EXPLAIN ANALYZE Audit:** Any critical query exceeding 50ms must be evaluated with `EXPLAIN (ANALYZE, BUFFERS)` to eliminate sequential table scans.

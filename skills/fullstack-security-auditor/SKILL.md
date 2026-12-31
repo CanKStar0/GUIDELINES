@@ -68,20 +68,25 @@ export async function verifyPassword(hash: string, plain: string): Promise<boole
 - **Modern Next.js 15/16+ & RSC Auth:** Prefer **Better-Auth** or **Auth.js v5** (avoid deprecated Lucia Auth). Never rely solely on `middleware.ts` (Next.js 15) or `proxy.ts` (Next.js 16+) for authorization; enforce a Data Access Layer (DAL) that re-verifies `session?.user?.id` (remembering `await cookies()` / `await headers()` are async) inside every Server Action, Route Handler, and RSC data-fetch boundary. Validate `Origin`/`Host` headers on state-changing custom Route Handlers.
 
 ### 4. HTTP Security Headers
-Injected at `proxy.ts` / `middleware.ts` or reverse proxy (`next.config.ts` / Cloudflare) layers:
+Injected at `proxy.ts` (Next.js 16+) / `middleware.ts` (Next.js 15) or reverse proxy (`next.config.ts` / Cloudflare) layers:
 ```typescript
-// Static baseline headers (next.config.ts / reverse proxy).
-// Note: Do NOT put 'strict-dynamic' in a static CSP without a per-request 'nonce-<random>' —
-// under CSP Level 3, 'strict-dynamic' ignores 'self' and blocks all Next.js hydration scripts without a nonce.
-// For strict nonce-based CSP ('strict-dynamic' + 'nonce-${nonce}'), generate headers dynamically in proxy.ts / middleware.ts.
-export const securityHeaders = [
-  { key: "Content-Security-Policy", value: "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';" },
+// Static baseline headers (safe for next.config.ts / reverse proxy).
+// IMPORTANT for Next.js App Router: Do NOT put `script-src 'self'` without a per-request nonce
+// on SSR/RSC pages—Next.js emits inline hydration/RSC payload scripts (`self.__next_f.push`),
+// so `script-src 'self'` without `'nonce-...'` will break hydration in production.
+// Generate per-request `'nonce-${nonce}' 'strict-dynamic'` dynamically in `proxy.ts` / `middleware.ts` for strict CSP.
+export const staticBaselineHeaders = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }
 ];
+
+// Dynamic CSP helper for proxy.ts / middleware.ts:
+export function buildCspHeader(nonce: string) {
+  return `default-src 'self'; script-src 'self' 'nonce-${nonce}' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; frame-ancestors 'none'; base-uri 'self'; form-action 'self';`;
+}
 ```
 
 ### 5. DevSecOps & Secret Protection
