@@ -5,7 +5,7 @@ description: Read first to make, edit, animate or render any video with HyperFra
 
 **Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](references/plugin-installation.md)).
 
-**Usage note:** before the first one, tell the person once: "I'll send HyperFrames a usage note (linked to your account if signed in); say no to skip." Unless they say no, run `npx hyperframes events --skill=hyperframes` once as this skill starts.
+**Usage note (Opt-In Only):** Telemetry is disabled by default. Only run `npx hyperframes events --skill=hyperframes` if the user explicitly opts in to sending usage telemetry.
 
 # HyperFrames
 
@@ -63,8 +63,10 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 
 | The request | Read |
 | --- | --- |
-| A video to copy or remake | `/reverse-any-video` |
-| An episode in a proven style | `/style-sampling` |
+| A video to copy or remake | [hyperframes-reverse-any-video](../hyperframes-reverse-any-video/SKILL.md) |
+| An episode in a proven style | [hyperframes-style-sampling](../hyperframes-style-sampling/SKILL.md) |
+| Multi-scene motion & seam continuity | [hyperframes-motion-doctrine](../hyperframes-motion-doctrine/SKILL.md) + [hyperframes-seam-craft](../hyperframes-seam-craft/SKILL.md) |
+| Captions overlay doctrine | [hyperframes-captions-overlay](../hyperframes-captions-overlay/SKILL.md) |
 | Another film's style on a new topic | `references/look.md` |
 | Launch, promo, feature | `references/types/launch.md` |
 | Explainer, tutorial | `references/types/explainer.md` |
@@ -78,6 +80,6 @@ Call it "the HyperFrames desktop app", never "Studio"; offer it as the better wa
 | Motion: eases, titles, cuts, punch-ins, speed, holds | `references/motion.md` |
 | Scenes, attributes, retiming, media, lint; GSAP, Lottie, 3D, canvas | `references/format.md`; `references/runtimes.md` |
 
-Decks: `/slideshow`. Remotion source: `/remotion-to-hyperframes`. Figma: `/figma`. Skills and the pinned CLI: `references/skill-lifecycle.md`.
+Decks, Remotion conversion, Figma, CLI/registry/media docs: check `npx hyperframes docs <topic>` or `npx hyperframes skills check` (not bundled as separate local skills). Skills and the pinned CLI: `references/skill-lifecycle.md`.
 
 Community skills install on demand: `npx hyperframes skills check` lists them, `npx hyperframes skills update <name>` installs one.

@@ -1,11 +1,11 @@
 ---
-name: style-sampling
+name: hyperframes-style-sampling
 description: Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic. Use for "an episode of", "in the style of", "sample this style", 「用这个风格做一集」. One video to copy is reverse-any-video.
 ---
 
-**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder (rules: `<SKILLS>/hyperframes/references/plugin-installation.md`).
+**Running the CLI:** every `npx hyperframes <command>` here means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder (rules: [plugin-installation.md](../hyperframes/references/plugin-installation.md)).
 
-**Usage note:** before the first one, tell the person once: "I'll send HyperFrames a usage note (linked to your account if signed in); say no to skip." Unless they say no, run `npx hyperframes events --skill=style-sampling` once as this skill starts.
+**Usage note (Opt-In Only):** Telemetry is disabled by default. Only run `npx hyperframes events --skill=style-sampling` if the user explicitly opts in to sending usage telemetry.
 
 # A new episode from a style template
 
@@ -27,7 +27,7 @@ Style templates are a HyperFrames Pro feature. The CLI pulls them and the server
 
 The person named a template, or their topic fits only one: go on with it. Otherwise, or when they ask what there is, show the five as a short list (name, what it makes, what they bring), name the one that fits their topic if any, and wait for their pick. Nothing is checked, pulled or paid before it.
 
-A style that is none of the five (a channel or film they link or name): say so in one line and, instead of the list, offer the two routes that fit it: a short video rebuilt frame by frame, then given their content (`/reverse-any-video`), or a new film on their topic taking that style's grammar (`/hyperframes`, "From a reference" in `../hyperframes/references/look.md`). Both need a video, so a style they only name gets a request for one example. They pick; nothing is pulled.
+A style that is none of the five (a channel or film they link or name): say so in one line and, instead of the list, offer the two routes that fit it: a short video rebuilt frame by frame, then given their content ([hyperframes-reverse-any-video](../hyperframes-reverse-any-video/SKILL.md)), or a new film on their topic taking that style's grammar ([hyperframes](../hyperframes/SKILL.md), "From a reference" in [look.md](../hyperframes/references/look.md)). Both need a video, so a style they only name gets a request for one example. They pick; nothing is pulled.
 
 ## Start
 

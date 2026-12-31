@@ -1,13 +1,13 @@
 ---
-name: captions-overlay
-description: Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of the `/hyperframes` skill's references/captions.md.
+name: hyperframes-captions-overlay
+description: Overlay doctrine for captions in HyperFrames videos — the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, when deciding whether a phrase should be dropped, ride the verbatim rail, or be promoted to a scarce embedded climax, when laying out a composition that will carry captions (do NOT reserve a keep-out band), or when centering a composition on the true frame center under captions. Applies ON TOP of `../hyperframes/references/captions.md`.
 metadata:
   internal: true
 ---
 
 # Captions Overlay Doctrine
 
-> **Overlay doctrine — supplements the upstream `/hyperframes` skill's `references/captions.md`. Applies ON TOP of it; do not expect it folded into the upstream skill.**
+> **Overlay doctrine — supplements [hyperframes/references/captions.md](../hyperframes/references/captions.md). Applies ON TOP of it; do not expect it folded into the upstream skill.**
 
 Two ideas combine here. First, the **caption model** — every spoken phrase is `drop`,
 `rail`, or `embed`, and embed is the scarce earned peak, not the default. Second, the

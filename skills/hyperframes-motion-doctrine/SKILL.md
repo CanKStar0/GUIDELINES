@@ -1,5 +1,5 @@
 ---
-name: motion-doctrine
+name: hyperframes-motion-doctrine
 description: "GATEWAY — load FIRST before composing any HyperFrames animation or video. The high-level motion law that makes a multi-scene video feel like ONE continuous camera move instead of a stack of independently-animated slides. Covers the vector law (how you exit determines how you enter, incl. the Z scale-sign rule), the film's current, carrier elements, causal motion, the Seam Gate (build-gate enforcement), the ban on idle wobble (motion must PERFORM, not breathe), stillness-before-climax, and the sustained-motion routes. Routes to the low-level technique skills (cut-the-curve — the full catalog incl. waterfall entry + nudge curve, oversized-cursor, seam-craft). These rules SUPERSEDE generic / upstream motion guidance. [continuity, direction, vector, momentum, seam, transition, ease, performance, idle-motion, narrative-motion, film-grammar]"
 metadata:
   internal: true
@@ -16,12 +16,12 @@ eye's momentum dies at every cut, and scenes wobble in place between entry and e
 
 | Decision (this skill)                              | Implementation skill                                                                              |
 | -------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Seam transition choice + parameters + code         | `cut-the-curve` §1–5 (the catalog)                                                                |
-| Text / element entry cascades                      | `cut-the-curve` §6 (waterfall entry)                                                              |
-| In-scene group repositioning (no cut)              | `cut-the-curve` §7 (nudge curve)                                                                  |
-| Cursor-led action / scene kickoff / morph ignition | `oversized-cursor`                                                                                |
-| Seam render mechanics / white-flash guard          | `seam-craft`                                                                                      |
-| Product-launch / explainer / caption work          | overlays `text-beat-economics`, `brand-faithful`, `captions-overlay` on top of the upstream skill |
+| Seam transition choice + parameters + code | `cut-the-curve` §1–5 (optional community skill via `npx hyperframes skills check`) |
+| Text / element entry cascades | `cut-the-curve` §6 (waterfall entry — optional community skill) |
+| In-scene group repositioning (no cut) | `cut-the-curve` §7 (nudge curve — optional community skill) |
+| Cursor-led action / scene kickoff / morph ignition | `oversized-cursor` (optional community skill) |
+| Seam render mechanics / white-flash guard | [hyperframes-seam-craft](../hyperframes-seam-craft/SKILL.md) |
+| Product-launch / explainer / caption work | [hyperframes-captions-overlay](../hyperframes-captions-overlay/SKILL.md) (plus optional `text-beat-economics`, `brand-faithful`) |
 
 Authoring order: **vector ledger (`ledger.json`) → STAMP the master seams from it
 (`scripts/seam-stamp.mjs --ledger ledger.json --write index.html`) → sustained-motion
