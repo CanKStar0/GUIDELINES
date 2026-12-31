@@ -6,7 +6,7 @@ description: Multi-project social media strategist, BPT-style carousel producer,
 # 📱 Social Media Engine (Organic Growth, Carousels & Animated Reels)
 
 > **Workspace Root:** `C:\Users\canpo\OneDrive\Desktop\Social Media` (Proje bazlı üst klasörler altında `Instagram/`, `X/`, `Threads/`, `Telegram/`, `WhatsApp/`).
-> **Companion Skills:** `humanizer`, `remotion-shorts-skill`, `remotion-best-practices`, `tr-viral-animasyon-shorts`, `hyperframes`, `hyperframes-motion-doctrine`, `hyperframes-captions-overlay`, `hyperframes-seam-craft`, `video-shotcraft`, `ffmpeg-skill`, `rea-video`, `bespoke-frontend-master`.
+> **Companion Skills:** `humanizer`, `remotion-shorts-skill`, `remotion-best-practices`, `tr-viral-animasyon-shorts`, `hyperframes`, `hyperframes-motion-doctrine`, `hyperframes-captions-overlay`, `hyperframes-seam-craft`, `video-shotcraft`, `rea-video`, `bespoke-frontend-master`.
 
 ---
 
