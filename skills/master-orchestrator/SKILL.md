@@ -14,6 +14,7 @@ description: "Ultra-lean Skill Router. Lists every skill by name and one-line pu
 | Skill | Purpose |
 | :--- | :--- |
 | `autonomous-task-auditor` | Deconstructs implicit requirements, self-audits edge cases, and runs cumulative self-healing loops. |
+| `critical-idea-evaluator` | Unified cognitive-bias, first-principles, and red-team critique engine co-loaded with `master-orchestrator`. |
 | `critical-idea-evaluator` | **Mandatory co-skill:** Audits ideas/plans via 180+ Cognitive Biases, First-Principles, and Red-Team Pre-Mortem. |
 | `superpowers-execution-harness` | Enforces strict TypeScript (`tsc`), build Exit Code 0, i18n key parity, Hermes memory, and 4-pillar QA. |
 | `bespoke-frontend-master` | Enforces Anti-AI-Slop UI (67 rules), semantic tokens, Tailwind v4/Next 15+, WCAG 2.2 AA, and 5-state UI. |
@@ -32,6 +33,15 @@ description: "Ultra-lean Skill Router. Lists every skill by name and one-line pu
 | `remotion-shorts-skill` | JSON-driven 1080x1920 kinetic-text Remotion shorts renderer with safe-zone checks and SFX. |
 | `remotion-best-practices` | Remotion React video composition, animation, caption, and rendering best practices. |
 | `motion-craft` | Distilled UI & video motion choreography, 3-layer depth, 1/3 limits, beat-sync cutting, and 10 GPU-safe UI rules. |
+| `tr-viral-animasyon-shorts` | Data-backed Turkish 9:16 2D animated Shorts engine (3 themes, continuous transitions, `qa_grid.png`, MP4). |
+| `video-shotcraft` | Remotion product promo & shot-card library (Ink Press template, real captures, beat sync, Freesound SFX). |
+| `hyperframes` | HTML-to-video rendering contract, timeline seek protocol, Studio preview, and composition work loop. |
+| `hyperframes-motion-doctrine` | Gateway motion law for HyperFrames multi-scene continuity, vector ledger, carriers, and Seam Gate. |
+| `hyperframes-captions-overlay` | Overlay doctrine for HyperFrames captions (`drop`/`rail`/`embed`, true-center framing, no keep-out band). |
+| `hyperframes-seam-craft` | Render-correctness doctrine for HyperFrames scene-to-scene seams and `#root` white-flash guard. |
+| `hyperframes-style-sampling` | HyperFrames Pro episode templates (Collage, Finance, Science, 3D Brand, 3D True Crime). |
+| `hyperframes-reverse-any-video` | Frame-by-frame HyperFrames video reconstruction and diff verification against a reference video. |
+| `rea-video` | Reverse-engineers reference videos (live/AI/3D/2D/code, overlays, audio, remake plan). |
 | `simple-issue-description` | Converts rough bug reports, PRs, or feature notes into short, behavior-focused plain-language issues. |
 | `humanizer` | Strips 26 structural/lexical AI writing tells while preserving facts, voice, and code blocks. |
 | `antigravity-guide` | Reference for Antigravity subagent orchestration (`invoke_subagent`), `schedule` timers, and artifacts. |

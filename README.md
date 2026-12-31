@@ -49,6 +49,7 @@ GUIDELINES/
 │   ├── tr-marketplace-sales/          # R10.net commercial threads, Bionluk 3-tier gigs & 60s replies
 │   ├── b2b-data-productization/       # B2B list cleaning, deduplication, ICP scoring & packaging
 │   ├── autonomous-task-auditor/       # Autonomous research, dynamic self-auditing & self-healing
+│   ├── critical-idea-evaluator/       # Cognitive bias, first-principles & red-team critique engine
 │   ├── superpowers-execution-harness/ # Multi-language i18n, 4-pillar QA auditing & verification gates
 │   ├── create-design-md/              # 60-30-10 palettes, typography scales & DESIGN.md generation
 │   ├── image-generation-studio/       # Text-free studio lighting asset generation directives
@@ -56,6 +57,15 @@ GUIDELINES/
 │   ├── remotion-shorts-skill/         # JSON-driven 1080x1920 kinetic-text Remotion shorts
 │   ├── remotion-best-practices/       # Remotion React composition, captions & rendering guide
 │   ├── motion-craft/                  # 3-layer video/UI choreography, beat-sync & GPU-safe rules
+│   ├── tr-viral-animasyon-shorts/     # Data-backed Turkish 9:16 2D animated Shorts & MP4 renderer
+│   ├── video-shotcraft/               # Remotion product promos, 124 shot cards & Ink Press template
+│   ├── hyperframes/                   # HTML-to-video render contract & GSAP timeline engine
+│   ├── hyperframes-motion-doctrine/   # Multi-scene continuity, vector ledger & Seam Gate law
+│   ├── hyperframes-captions-overlay/  # Drop/rail/embed captions overlay doctrine
+│   ├── hyperframes-seam-craft/        # Scene-to-scene seam compositing & white-flash guard
+│   ├── hyperframes-style-sampling/    # Proven video style templates (Collage, Finance, 3D)
+│   ├── hyperframes-reverse-any-video/ # Frame-by-frame video reconstruction in HyperFrames
+│   ├── rea-video/                     # Video reverse-engineering (footage/AI/overlays/audio)
 │   ├── antigravity-guide/             # Antigravity CLI, subagents & background task orchestration
 │   ├── simple-issue-description/      # Plain-language, behavior-focused issue & PR summarization
 │   └── humanizer/                     # 26-pattern AI writing detector & natural human prose rewriter
@@ -80,6 +90,7 @@ GUIDELINES/
 | **`tr-marketplace-sales`** | Builds R10.net commercial sales threads, Bionluk 3-tier gig listings, and 60-second buyer first replies. |
 | **`b2b-data-productization`** | Normalizes, deduplicates, ICP-scores, and packages raw B2B CSV/Excel lists into verified data products. |
 | **`autonomous-task-auditor`** | Independently verifies live file changes against implementation goals and triggers autonomous self-healing upon errors. |
+| **`critical-idea-evaluator`** | Evaluates ideas, plans, and decisions using 180+ cognitive biases, first-principles deconstruction, and red-teaming. |
 | **`superpowers-execution-harness`** | Governs multi-language i18n completeness, strict type checking, and empirical compiler/test verification gates. |
 | **`create-design-md`** | Bootstraps a comprehensive, accessible design token contract (`DESIGN.md`) using the 60-30-10 color rule. |
 | **`image-generation-studio`** | Generates prompt matrices for commercial studio renders, clean floor shadows, and isolated product photography (zero text). |
@@ -87,6 +98,15 @@ GUIDELINES/
 | **`remotion-shorts-skill`** | Renders JSON-driven 1080x1920 kinetic-text shorts with safe-zone checks, cover frames, and optional WoopSocial posting. |
 | **`remotion-best-practices`** | Provides Remotion React video composition, captions, Studio preview, and rendering best practices. |
 | **`motion-craft`** | Enforces 3-layer video/UI choreography, 1/3 spatial/simultaneous limits, beat-sync cutting, and 10 GPU-safe UI rules. |
+| **`tr-viral-animasyon-shorts`** | Produces continuous-transition 9:16 Turkish 2D animated Shorts with 3 visual themes, visual self-QA, and MP4 output. |
+| **`video-shotcraft`** | Builds Remotion product promo videos from real captures, 124 shot cards, Ink Press template, and Freesound SFX. |
+| **`hyperframes`** | Renders HTML/GSAP compositions to video with frame-accurate seeking and Studio editing support. |
+| **`hyperframes-motion-doctrine`** | Enforces HyperFrames multi-scene continuity, vector ledger, carriers, and Seam Gate verification. |
+| **`hyperframes-captions-overlay`** | Defines the `drop`/`rail`/`embed` caption model and true-center overlay law for HyperFrames videos. |
+| **`hyperframes-seam-craft`** | Ensures render-correct scene-to-scene seams and `#root` white-flash protection in HyperFrames. |
+| **`hyperframes-style-sampling`** | Creates new episodes in proven video styles (Collage, Finance, Science, 3D Brand, 3D True Crime). |
+| **`hyperframes-reverse-any-video`** | Rebuilds any reference video frame-for-frame as an editable HyperFrames project. |
+| **`rea-video`** | Reverse-engineers reference videos across footage origin, overlays, audio, and remake execution plans. |
 | **`antigravity-guide`** | Reference manual for Google Antigravity, subagent delegation, and background daemon scheduling. |
 | **`simple-issue-description`** | Converts rough bug reports, PRs, or feature notes into concise, behavior-focused plain-language issues. |
 | **`humanizer`** | Strips 26 structural and lexical AI writing tells (*not-X-but-Y*, forced triads, inflated claims, chatbot residue) while preserving facts and voice. |
